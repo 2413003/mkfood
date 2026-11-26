@@ -76,8 +76,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <main id="top">
 <div class="wrap hero" id="shop">
   <div>
-    <h1>40g of protein a meal. Frozen. Cheaper by the case.</h1>
-    <p class="lede">Real meals cooked in Milton Keynes, frozen fresh and delivered to your door. The more you stock, the less each meal costs.</p>
+    <h1>High protein, low cost meals</h1>
+    
   </div>
   <div class="picker">
     <h2>Pick your case</h2>
@@ -85,8 +85,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="big"><span class="p" id="per">£0.00</span><span class="u">per meal</span></div>
     <span class="badge" id="badge"></span>
     <dl class="rows">
-      <div><dt>Meals in the case</dt><dd id="n"></dd></div>
-      <div><dt>Protein</dt><dd id="prot"></dd></div>
+      
+      
       <div><dt>Protein per £1</dt><dd id="ppp"></dd></div>
       <div><dt>Total</dt><dd id="tot"></dd></div>
     </dl>
@@ -148,8 +148,8 @@ var g=function(v){return '£'+v.toFixed(2)};
 function draw(){
   var t=TIERS[sel],base=TIERS[0].price,save=(base-t.price)*t.n;
   $('per').textContent=g(t.price);
-  $('n').textContent=t.n+' meals';
-  $('prot').textContent=(t.n*38)+'g+';
+  
+  
   $('ppp').textContent=(40/t.price).toFixed(1)+'g';
   $('tot').textContent=g(t.price*t.n);
   $('badge').textContent=save>0?'You save '+g(save)+' vs the starter case':'Our entry price';
