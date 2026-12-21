@@ -494,7 +494,7 @@ function draw(){
   $('one').classList.toggle('is-on',!w);$('repeat').classList.toggle('is-on',!!w);
   $('more').hidden=!w;
   [2,4].forEach(function(x){$('weeks-'+x).parentNode.classList.toggle('is-on',$('weeks-'+x).checked)});
-  if(w)$('then').textContent='Next box '+say(plus(arrive,w*7))+'. Cancel any time online.';
+  if(w)$('then').textContent='Second box '+say(plus(arrive,w*7))+'. Cancel any time online.';
   $('day-label').textContent=w?'First box':'Arrives';
   $('pay').textContent=w
     ?money(total)+' today, then '+money(total)+' every '+w+' weeks until you cancel. We\'ll be in touch with a delivery time.'
