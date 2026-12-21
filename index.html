@@ -130,9 +130,22 @@ legend{margin-bottom:16px}
 .note{margin-top:16px;color:var(--soft);font-size:.9375rem;line-height:1.5}
 .note a{color:var(--ink);text-underline-offset:3px}
 .note+.note{margin-top:6px}
-.copy{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);color:var(--soft);font-size:.9375rem}
-.copy button{margin-top:12px;padding:10px 20px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:600 .9375rem Sora,system-ui,sans-serif;cursor:pointer}
-.copy textarea{display:block;width:100%;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:400 1rem/1.5 Sora,system-ui,sans-serif}
+
+/* After paying, Stripe sends the customer back to ?order=<checkout id> and the page shows their order in place of the shop. */
+.done{display:none;background:var(--ice);padding-block:clamp(56px,9vw,112px) clamp(72px,10vw,136px)}
+.ordered .done{display:block}
+.ordered .hero,.ordered .meals,.ordered .heat,.ordered .order,.ordered .bar,.ordered .nav nav,.ordered .nav .btn{display:none}
+.done .wrap{max-width:720px}
+.tick{display:block;width:56px;height:56px;margin-bottom:28px}
+.done h2{font-size:clamp(2.25rem,7vw,4rem);line-height:1.05}
+.done .what{margin-top:20px;color:var(--soft);font-size:clamp(1.0625rem,1.7vw,1.3125rem);line-height:1.45}
+.got{margin-top:32px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.got li{display:flex;justify-content:space-between;gap:16px;padding:16px 20px}
+.got li+li{border-top:1px solid var(--line)}
+.got b{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+.done .next{max-width:34em;margin-top:28px;text-wrap:pretty}
+.done .btn{margin-top:32px;background:var(--ink)}
+.done .btn:hover{background:#1D4168}
 
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;align-items:start;padding-block:clamp(72px,10vw,136px)}
 details{border-top:1px solid var(--line)}
@@ -186,13 +199,26 @@ footer a.i{justify-content:center;width:44px;margin-inline:-10px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
-<!-- Without JavaScript the builder can't work, so the page offers the 24-meal box by email. -->
+<!-- Without JavaScript the builder can't work, so the page offers the 24-meal box in an even mix. -->
 <noscript><style>.opts{display:none}</style></noscript>
+<!-- Back from paying on Stripe: show the order view from the first paint, not after the shop flashes up. -->
+<script>if(/[?&]order=cs_(live|test)_\w+/.test(location.search))document.documentElement.classList.add('ordered')</script>
 </head>
 <body>
 <header class="nav"><div class="wrap"><a class="logo" href="#top" aria-label="MK Food home"><svg viewBox="270 150 480 730" aria-hidden="true"><path d="M286 385H436V430A50 50 0 0 1 386 480H336A50 50 0 0 1 286 430Z"/><rect x="338" y="470" width="44" height="390" rx="22"/><rect x="285" y="170" width="34" height="250" rx="17"/><rect x="343" y="170" width="34" height="250" rx="17"/><rect x="401" y="170" width="34" height="250" rx="17"/><path d="M630 170H680A50 50 0 0 1 730 220V490A50 50 0 0 1 700 536V540H630Z"/><rect x="660" y="520" width="40" height="340" rx="20"/></svg></a><nav aria-label="Main"><a href="#meals">Meals</a><a href="#faq">Questions</a></nav><a class="btn s" href="#order">Order</a></div></header>
 
 <main id="top">
+
+<section class="done" id="done" aria-labelledby="done-h">
+  <div class="wrap">
+    <svg class="tick" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17.5 29l7 7L39 21.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 id="done-h">Thank you. <span>Your order is in.</span></h2>
+    <p class="what" id="done-what">Your payment went through. Delivery is free in Milton&nbsp;Keynes.</p>
+    <ul class="got" id="done-list" hidden></ul>
+    <p class="next">We'll be in touch to agree a delivery time, so someone is in to put the meals straight in the freezer.</p>
+    <a class="btn" href="/">Back to MK Food</a>
+  </div>
+</section>
 
 <section class="hero">
   <h1><span>High protein,</span> <span>low cost meals</span></h1>
@@ -219,10 +245,12 @@ footer a.i{justify-content:center;width:44px;margin-inline:-10px}
 </section>
 
 <!-- ORDERING
-     Each box: value = meals, data-total = price in pounds with delivery included, data-link = its Stripe Payment Link.
-     While a box's data-link is empty it is ordered by email. With a link, the chosen meals go to Stripe in the
-     checkout's client_reference_id, for example 24meals-Chilli4-Bolognese4-Tikka4-Katsu4-Salmon4-PastaBake4.
-     The prices shown on each box are plain HTML: keep them in step with data-total. -->
+     Each box: value = meals, data-total = price in pounds with delivery included, data-link = its Payment Link in
+     the MK Food Stripe account. The customer pays on Stripe's checkout, which collects their delivery address and
+     phone number. The chosen meals go with the payment as the checkout's client_reference_id, for example
+     24meals-Chilli4-Bolognese4-Tikka4-Katsu4-Salmon4-PastaBake4. After paying, Stripe sends the customer back
+     to /?order=<checkout id>, which shows their order.
+     The prices on each box are plain HTML: keep them in step with data-total and with the price in Stripe. -->
 <section class="order" id="order" aria-labelledby="order-h">
   <div class="wrap">
     <h2 id="order-h">Build your box. <span>Free delivery in Milton&nbsp;Keynes.</span></h2>
@@ -230,12 +258,12 @@ footer a.i{justify-content:center;width:44px;margin-inline:-10px}
       <fieldset class="sizes">
         <legend>How many meals?</legend>
         <div class="sizegrid">
-        <label class="size"><input id="size-6" type="radio" name="size" value="6" data-total="39" data-link="" aria-label="6 meals, £39, £6.50 each"><b>6</b><span>£39</span><small>£6.50 each</small></label>
-        <label class="size"><input id="size-12" type="radio" name="size" value="12" data-total="69" data-link="" aria-label="12 meals, £69, £5.75 each"><b>12</b><span>£69</span><small>£5.75 each</small></label>
-        <label class="size"><input id="size-18" type="radio" name="size" value="18" data-total="95" data-link="" aria-label="18 meals, £95, £5.28 each"><b>18</b><span>£95</span><small>£5.28 each</small></label>
-        <label class="size is-on"><input id="size-24" type="radio" name="size" value="24" data-total="115" data-link="" checked aria-label="24 meals, £115, £4.79 each"><b>24</b><span>£115</span><small>£4.79 each</small></label>
-        <label class="size"><input id="size-36" type="radio" name="size" value="36" data-total="162" data-link="" aria-label="36 meals, £162, £4.50 each"><b>36</b><span>£162</span><small>£4.50 each</small></label>
-        <label class="size"><input id="size-48" type="radio" name="size" value="48" data-total="205" data-link="" aria-label="48 meals, £205, £4.27 each"><b>48</b><span>£205</span><small>£4.27 each</small></label>
+        <label class="size"><input id="size-6" type="radio" name="size" value="6" data-total="39" data-link="https://buy.stripe.com/8x2cN50hae9W73fffl48003" aria-label="6 meals, £39, £6.50 each"><b>6</b><span>£39</span><small>£6.50 each</small></label>
+        <label class="size"><input id="size-12" type="radio" name="size" value="12" data-total="69" data-link="https://buy.stripe.com/8x214nbZSe9W2MZ1ov48004" aria-label="12 meals, £69, £5.75 each"><b>12</b><span>£69</span><small>£5.75 each</small></label>
+        <label class="size"><input id="size-18" type="radio" name="size" value="18" data-total="95" data-link="https://buy.stripe.com/3cIaEXbZS1na4V7ffl48005" aria-label="18 meals, £95, £5.28 each"><b>18</b><span>£95</span><small>£5.28 each</small></label>
+        <label class="size is-on"><input id="size-24" type="radio" name="size" value="24" data-total="115" data-link="https://buy.stripe.com/fZu6oH5Bu3vi1IV2sz48006" checked aria-label="24 meals, £115, £4.79 each"><b>24</b><span>£115</span><small>£4.79 each</small></label>
+        <label class="size"><input id="size-36" type="radio" name="size" value="36" data-total="162" data-link="https://buy.stripe.com/aFa8wPe807Ly9bn1ov48007" aria-label="36 meals, £162, £4.50 each"><b>36</b><span>£162</span><small>£4.50 each</small></label>
+        <label class="size"><input id="size-48" type="radio" name="size" value="48" data-total="205" data-link="https://buy.stripe.com/4gM8wP0ha9TG1IV9V148008" aria-label="48 meals, £205, £4.27 each"><b>48</b><span>£205</span><small>£4.27 each</small></label>
         </div>
       </fieldset>
       <div class="picks" role="group" aria-labelledby="picks-h">
@@ -255,10 +283,9 @@ footer a.i{justify-content:center;width:44px;margin-inline:-10px}
     <div class="sum">
       <p class="price" id="sum-price">£115</p>
       <p class="each" id="sum-each">24 meals at £4.79 each</p>
-      <a class="btn" id="buy" href="mailto:hello@mkfood.co.uk?subject=Order%3A%2024%20meals">Order 24 meals for £115</a>
-      <p class="note" id="pay">Opens an email to hello@mkfood.co.uk. We reply to arrange delivery and payment.</p>
+      <a class="btn" id="buy" href="https://buy.stripe.com/fZu6oH5Bu3vi1IV2sz48006?client_reference_id=24meals-Chilli4-Bolognese4-Tikka4-Katsu4-Salmon4-PastaBake4">Order 24 meals for £115</a>
+      <p class="note" id="pay">Pay securely by card or Apple Pay with Stripe. We'll then be in touch to agree a delivery time.</p>
       <p class="note"><a href="https://ratings.food.gov.uk/business/1881737/mk-food" target="_blank" rel="noopener noreferrer">Food hygiene rating 4 (Good)</a></p>
-      <div class="copy" id="copy" hidden><p>Email app not opening? Copy your order and send it to hello@mkfood.co.uk.</p><button type="button" id="copybtn">Copy order</button><textarea id="copytext" rows="9" readonly hidden aria-label="Your order"></textarea></div>
     </div>
   </div>
 </section>
@@ -267,7 +294,7 @@ footer a.i{justify-content:center;width:44px;margin-inline:-10px}
   <h2 id="faq-h">Questions</h2>
   <div>
     <details><summary>When will my box arrive?</summary><p>After you order we contact you to agree a time, so someone is in to put the meals straight in the freezer. We deliver anywhere in Milton Keynes.</p></details>
-    <details><summary>How do I pay?</summary><p id="faq-pay">We reply to your order email to arrange delivery and payment.</p></details>
+    <details><summary>How do I pay?</summary><p>Online when you order, by card or Apple Pay. Payment is handled securely by Stripe.</p></details>
     <details><summary>How do I cook them?</summary><p>Microwave from frozen, or defrost in the fridge overnight and heat in the oven. Full instructions are on each label.</p></details>
     <details><summary>How long do they keep?</summary><p>Keep them in the freezer until you need them. The best-before date is printed on every meal.</p></details>
     <details><summary>What about allergens?</summary><p>Allergens are in bold on every label. For the full ingredients and allergens of any dish before you order, email <a href="mailto:hello@mkfood.co.uk">hello@mkfood.co.uk</a>.</p></details>
@@ -282,17 +309,15 @@ footer a.i{justify-content:center;width:44px;margin-inline:-10px}
 
 <script>
 (function(){
-var MAIL='hello@mkfood.co.uk';
 var $=function(id){return document.getElementById(id)};
 var sizes=[].slice.call(document.querySelectorAll('input[name="size"]'));
 var dishes=[].slice.call(document.querySelectorAll('#picks li')).map(function(li){
   return {id:li.getAttribute('data-dish'),code:li.getAttribute('data-code'),name:li.querySelector('b').textContent,
     out:li.querySelector('output'),less:li.querySelector('.less'),more:li.querySelector('.add')};
 });
-// The post or page a visitor came from (utm_source). It travels with the order:
-// in the order email, or to Stripe at the end of the checkout's client_reference_id.
+// The post or page a visitor came from (utm_source). It goes to Stripe at the end of the checkout's client_reference_id.
 var REF=(/[?&]utm_source=([\w-]{1,40})/.exec(location.search)||[])[1]||'';
-var count={},live=false;
+var KEEP='mkfood-order',count={};
 
 function picked(){for(var i=0;i<sizes.length;i++)if(sizes[i].checked)return sizes[i];return sizes[0]}
 function chosen(){return dishes.reduce(function(a,d){return a+count[d.id]},0)}
@@ -308,19 +333,13 @@ function scale(n){
   parts.slice().sort(function(a,b){return b.r-a.r||a.i-b.i}).slice(0,left).forEach(function(p){p.v++});
   parts.forEach(function(p){count[p.d.id]=p.v});
 }
-function mix(){return dishes.filter(function(d){return count[d.id]}).map(function(d){return count[d.id]+' x '+d.name})}
-function letter(n,total){
-  return ['Hello MK Food,','','I\'d like to order '+n+' meals for £'+total+', with free delivery in Milton Keynes:','']
-    .concat(mix(),['','Name:','Delivery address and postcode:','Phone:','Days I can take delivery:','Allergies or questions:','','Thank you'])
-    .concat(REF?['','Ref: '+REF]:[]).join('\r\n');
-}
 // What Stripe keeps with the payment, for example 24meals-Chilli4-Bolognese4-Tikka4-Katsu4-Salmon4-PastaBake4.
 function reference(n){
   return [n+'meals'].concat(dishes.filter(function(d){return count[d.id]}).map(function(d){return d.code+count[d.id]}),REF?['ref',REF]:[]).join('-');
 }
 function draw(){
   var r=picked(),n=+r.value,total=r.getAttribute('data-total'),link=r.getAttribute('data-link')||'',have=chosen(),gap=n-have,buy=$('buy');
-  live=/^https:\/\/buy\.stripe\.com\/\w/.test(link);
+  var ok=/^https:\/\/buy\.stripe\.com\/\w+$/.test(link);
   sizes.forEach(function(x){x.parentNode.classList.toggle('is-on',x===r)});
   dishes.forEach(function(d){
     d.out.value=d.out.textContent=count[d.id];
@@ -333,28 +352,16 @@ function draw(){
   $('status').classList.toggle('todo',gap!==0);
   $('sum-price').textContent='£'+total;
   $('sum-each').textContent=n+' meals at £'+(total/n).toFixed(2)+' each';
-  if(gap){
+  if(gap||!ok){
     buy.removeAttribute('href');buy.setAttribute('aria-disabled','true');
-    buy.textContent=gap>0?'Choose '+plural(gap,'more meal'):'Remove '+plural(-gap,'meal');
-    $('copy').hidden=true;
+    buy.textContent=gap>0?'Choose '+plural(gap,'more meal'):gap<0?'Remove '+plural(-gap,'meal'):'Not available right now';
   }else{
     buy.removeAttribute('aria-disabled');
-    buy.href=live
-      ?link+(link.indexOf('?')<0?'?':'&')+'client_reference_id='+reference(n)
-      :'mailto:'+MAIL+'?subject='+encodeURIComponent('Order: '+n+' meals')+'&body='+encodeURIComponent(letter(n,total));
+    buy.href=link+'?client_reference_id='+reference(n);
     buy.textContent='Order '+n+' meals for £'+total;
   }
-  $('pay').textContent=live
-    ?'Pay by card, Apple Pay or Google Pay. We\'ll then be in touch to agree a delivery time.'
-    :'Opens an email to '+MAIL+' with your meals listed. We reply to arrange delivery and payment.';
-  $('faq-pay').textContent=live
-    ?'By card, Apple Pay or Google Pay at checkout. Payments are handled by Stripe.'
-    :'We reply to your order email to arrange delivery and payment.';
   $('bar-what').textContent=n+' meals';
   $('bar-cost').textContent='£'+total+', free delivery';
-  $('copytext').value=letter(n,total);
-  $('copybtn').textContent='Copy order';
-  if(live)$('copy').hidden=true;
 }
 sizes.forEach(function(x){x.addEventListener('change',function(){scale(+x.value);draw()})});
 dishes.forEach(function(d){
@@ -363,12 +370,33 @@ dishes.forEach(function(d){
 });
 $('evenmix').addEventListener('click',function(){even(+picked().value);draw()});
 window.addEventListener('pageshow',draw);
-$('buy').addEventListener('click',function(e){if(this.hasAttribute('aria-disabled')){e.preventDefault();return}if(!live)$('copy').hidden=false});
-$('copybtn').addEventListener('click',function(){
-  var b=this,x=$('copytext'),s=x.value,done=function(){b.textContent='Copied'};
-  function manual(){x.hidden=false;x.focus();x.select();x.scrollTop=0;try{if(document.execCommand('copy'))done()}catch(e){}}
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,manual);else manual();
+// On the way to Stripe the box is kept on this device, so the page can show it when the customer comes back paid.
+$('buy').addEventListener('click',function(e){
+  if(this.hasAttribute('aria-disabled')){e.preventDefault();return}
+  var r=picked();
+  try{localStorage.setItem(KEEP,JSON.stringify({n:+r.value,total:+r.getAttribute('data-total'),count:count,at:Date.now()}))}catch(x){}
 });
+// Back from Stripe after paying: ?order=<checkout id>. Show the order, then tidy the address so a reload shows the shop.
+var paid=/[?&]order=cs_(live|test)_\w+/.test(location.search);
+if(paid){
+  var o=null;
+  try{o=JSON.parse(localStorage.getItem(KEEP));localStorage.removeItem(KEEP)}catch(x){}
+  var fine=o&&o.count&&Date.now()-o.at<864e5&&sizes.some(function(x){return +x.value===o.n})
+    &&dishes.reduce(function(a,d){var v=o.count[d.id];return a+(v===+v&&v>=0?v:NaN)},0)===o.n;
+  if(fine){
+    $('done-what').textContent=o.n+' meals, £'+o.total+' paid. Delivery is free in Milton\u00a0Keynes.';
+    var list=$('done-list');
+    dishes.forEach(function(d){
+      if(!o.count[d.id])return;
+      var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');
+      a.textContent=d.name;b.textContent='× '+o.count[d.id];li.appendChild(a);li.appendChild(b);list.appendChild(li);
+    });
+    list.hidden=false;
+  }
+  document.documentElement.classList.add('ordered');
+  document.title='Order placed | MK Food';
+  try{history.replaceState(null,'',location.pathname)}catch(x){}
+}
 if('IntersectionObserver' in window){
   var bar=$('bar'),on={start:true,order:false};
   var watch=new IntersectionObserver(function(es){
