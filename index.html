@@ -24,32 +24,36 @@
 <style>
 @font-face{font-family:Sora;src:url(fonts/sora.woff2) format("woff2");font-weight:100 800;font-display:swap}
 
-/* White, ice and black for the page. The food brings the colour. Orange is only ever the button that orders. */
+/* White, ice and navy for the page. The food brings the colour. Orange is only ever the button that buys. */
 :root{--ink:#0E2A47;--soft:#5A6C7E;--ice:#EEF4F8;--line:#D3DEE7;--hot:#D63E16;color-scheme:light}
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
 body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.5 Sora,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ul{margin:0;padding:0}
 ul{list-style:none}
+fieldset{min-width:0;margin:0;padding:0;border:0}
 a{color:inherit}
-a,button,label{-webkit-tap-highlight-color:transparent}
+a,button,label,summary{-webkit-tap-highlight-color:transparent}
 img{display:block;max-width:100%;height:auto}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--hot);outline-offset:4px;border-radius:6px}
 .wrap{max-width:1168px;margin-inline:auto;padding-inline:24px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 h1,h2{font-weight:600;letter-spacing:-.045em;text-wrap:balance}
-details p{text-wrap:pretty}
-h1{font-size:clamp(2.1rem,11vw,6rem);line-height:1.02}
-h2{font-size:clamp(1.875rem,4.4vw,3.25rem);line-height:1.12}
-h2 span{display:block;color:var(--soft)}
-h3{font-size:1.0625rem;font-weight:600;line-height:1.3;letter-spacing:-.02em}
+h1{font-size:clamp(2.125rem,3.7vw,3rem);line-height:1.06}
+h1 span{display:block}
+h2{font-size:clamp(1.875rem,3.7vw,3rem);line-height:1.1}
+h3{font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:-.03em}
 
 .btn{display:inline-block;padding:16px 28px;border-radius:999px;background:var(--hot);color:#fff;font:600 1.0625rem/1.2 Sora,system-ui,sans-serif;letter-spacing:-.01em;text-align:center;text-decoration:none;transition:background-color .2s}
 .btn:hover{background:#B93210}
 .btn:focus-visible{border-radius:999px}
-.btn.s{padding:9px 18px;font-size:.9375rem}
+.btn.s{padding:9px 20px;font-size:.9375rem}
 
-.nav{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top,0px);background:rgba(238,244,248,.82);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px)}
+.nav{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top,0px);background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px)}
 .nav .wrap{display:flex;align-items:center;gap:32px;height:56px}
 .logo{display:flex;margin-right:auto;padding:6px 0}
 .logo svg{height:32px;width:auto;fill:currentColor}
@@ -57,32 +61,94 @@ h3{font-size:1.0625rem;font-weight:600;line-height:1.3;letter-spacing:-.02em}
 .nav nav a{text-decoration:none}
 .nav nav a:hover{text-decoration:underline;text-underline-offset:5px}
 
-/* The plate is far wider than a phone and is cut off by the end of the section. It turns a little as you scroll, like a microwave turntable. */
-.hero{--d:clamp(500px,76vw,1100px);overflow:hidden;background:var(--ice);text-align:center}
-.hero h1{padding:clamp(40px,8vh,88px) 20px 0}
-.hero h1 span{display:block}
-.lede{max-width:30em;margin:20px auto 28px;padding-inline:24px;color:var(--soft);font-size:clamp(1.0625rem,1.7vw,1.3125rem);line-height:1.45;text-wrap:balance}
-.stage{position:relative;height:calc(var(--d)*.66);margin-top:clamp(28px,4vh,48px)}
-.plate{position:absolute;top:0;left:50%;width:var(--d);height:var(--d);margin-left:calc(var(--d)/-2)}
-.plate::before{content:"";position:absolute;inset:5%;border-radius:50%;box-shadow:0 calc(var(--d)*.05) calc(var(--d)*.11) calc(var(--d)*.015) rgba(14,42,71,.34)}
-.plate img{position:relative;width:100%;height:100%;transform:rotate(-18deg)}
-@media (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:scroll()){
-    .plate img{animation:turn linear both;animation-timeline:scroll(root);animation-range:0 110vh}
-    @keyframes turn{from{transform:rotate(-18deg)}to{transform:rotate(38deg)}}
-  }
-}
+/* The product: photos on the left; name, price, options and the button on the right. */
+.shop .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 64px;align-items:start;padding-block:24px clamp(72px,8vw,104px)}
+.gallery{position:sticky;top:80px}
+.slides{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px;background:var(--ice)}
+.slides::-webkit-scrollbar{display:none}
+.slides:focus-visible{border-radius:28px}
+.slides li{flex:0 0 100%;height:min(560px,calc(100vh - 200px));min-height:340px;scroll-snap-align:start;scroll-snap-stop:always}
+.slides img{width:100%;height:100%;object-fit:cover}
+.slides .whole img{object-fit:contain;padding:4%;filter:drop-shadow(0 22px 30px rgba(14,42,71,.26))}
+.slides .tub{background:#000}
+.slides .tub img{object-fit:contain;padding:0 5%}
+.thumbs{display:flex;gap:10px;margin-top:14px}
+.thumbs button{position:relative;width:72px;height:72px;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--ice);cursor:pointer}
+.thumbs button[aria-current]::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 2.5px var(--ink),inset 0 0 0 4.5px #fff}
+.thumbs button:focus-visible{border-radius:16px}
+
+.points{display:grid;gap:5px;margin-top:16px;color:var(--soft);line-height:1.45}
+.points li{display:flex;gap:13px}
+.points li::before{content:"";flex:none;width:6px;height:11px;margin:5px 0 0 4px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+/* Every box size is a button with its price and its price per meal. */
+.sizes{margin-top:24px}
+.sizegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.size{position:relative;display:flex;flex-direction:column;align-items:center;padding:15px 2px 13px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);text-align:center;font-variant-numeric:tabular-nums;transition:box-shadow .15s}
+.size:hover{box-shadow:inset 0 0 0 1px var(--soft)}
+.size.is-on{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.size input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.size:has(:focus-visible),.row:has(select:focus-visible){outline:3px solid var(--hot);outline-offset:3px}
+.size b{font-size:1.5rem;font-weight:600;line-height:1;letter-spacing:-.04em}
+.size i{margin-top:3px;color:var(--soft);font-size:.8125rem;font-style:normal;line-height:1.3}
+.size span{margin-top:9px;font-weight:600;line-height:1.2;letter-spacing:-.02em}
+.size small{margin-top:3px;color:var(--soft);font-size:.75rem;line-height:1.3;white-space:nowrap}
+
+/* One line for each choice: what it is, what's picked, and an arrow. */
+.row{position:relative;display:flex;align-items:center;min-height:56px;margin-top:10px;padding-left:18px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
+.row span{flex:none;color:var(--soft)}
+.row b,.row select{flex:1;min-width:0;padding:0 44px 0 8px;color:var(--ink);font:600 1rem/1.3 Sora,system-ui,sans-serif;letter-spacing:-.015em}
+.row select{height:56px;margin:0;border:0;border-radius:16px;outline:0;-webkit-appearance:none;appearance:none;background:none;cursor:pointer}
+.row select option{background:#fff;color:#0E2A47;font-weight:400}
+.row::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s,margin .2s;pointer-events:none}
+.row:hover{box-shadow:inset 0 0 0 1px var(--soft)}
+
+.own{margin-top:10px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
+.own:hover{box-shadow:inset 0 0 0 1px var(--soft)}
+.own .row{margin:0;box-shadow:none}
+.own .row:focus-visible{border-radius:16px}
+.own[open] .row::after{margin-top:-2px;transform:rotate(-135deg)}
+.picks{padding:0 10px 6px 18px}
+.picks li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+.picks li b{font-size:1rem;font-weight:400;line-height:1.3;letter-spacing:-.01em}
+.step{display:flex;flex:none;align-items:center}
+.step button{position:relative;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;transition:border-color .15s}
+.step button::before,.step button.add::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;border-radius:1px;background:currentColor}
+.step button.add::after{transform:rotate(90deg)}
+.step button:hover{border-color:var(--soft)}
+.step button:focus-visible{border-radius:50%}
+.step button[aria-disabled=true]{border-color:var(--line);color:#B6C3CE;cursor:default}
+.step output{min-width:2.4ch;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.tally{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-top:1px solid var(--line);color:var(--soft);font-size:.9375rem}
+.tally .todo{color:var(--ink);font-weight:600}
+.tally button{min-height:44px;padding:0 8px;border:0;background:none;color:var(--ink);font:600 .9375rem Sora,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+.plans{margin-top:20px}
+.plan{border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .15s}
+.plan+.plan{margin-top:10px}
+.plan:hover{box-shadow:inset 0 0 0 1px var(--soft)}
+.plan.is-on{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.plan>label{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:0 12px;align-items:center;min-height:56px;padding:8px 18px;cursor:pointer}
+.plan>label input{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin:0;border:2px solid #9DAFBE;border-radius:50%;background:#fff;cursor:pointer;transition:border .15s}
+.plan>label input:checked{border:7px solid var(--ink)}
+.plan b,.plan strong{font-weight:600;line-height:1.35;letter-spacing:-.015em}
+.plan strong{font-size:1.125rem;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.more{padding:0 12px 14px}
+.more .row{margin-top:0}
+.more p{margin:12px 6px 0;color:var(--soft);font-size:.9375rem}
+.buy .btn{display:block;margin-top:20px;padding-block:20px}
+.buy .btn[aria-disabled]{background:#CBD5DE;color:var(--ink);cursor:pointer}
 
 /* Dishes with a photo get class "shot" and an <img>; the others are text until their photo is ready. */
-.meals{padding-block:clamp(72px,10vw,136px)}
-.meals ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:48px 20px;margin-top:clamp(32px,4.5vw,56px)}
-.meals p{color:var(--soft);font-size:1rem}
-.meals li:not(.shot){padding-top:18px;border-top:1px solid var(--line)}
-.meals li:not(.shot) p{margin-top:6px;font-size:.9375rem}
-.shot img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;background:var(--ice)}
-.shot h3{margin-top:20px;font-size:1.375rem;letter-spacing:-.03em}
-.meals summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-weight:600;font-size:.9375rem;cursor:pointer;list-style:none}
-.meals summary::-webkit-details-marker{display:none}
+.meals{padding-bottom:clamp(72px,9vw,120px)}
+.meals ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:44px 24px;margin-top:clamp(24px,3.4vw,40px)}
+.meals li p{color:var(--soft);font-size:1rem}
+.meals li>h3+p{margin-top:6px}
+.meals li .n{margin-top:6px;color:var(--ink);font-weight:600;letter-spacing:-.015em}
+.meals li:not(.shot){padding-top:22px;border-top:1px solid var(--line)}
+.shot img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:24px;background:var(--ice)}
+.shot h3{margin-top:18px}
+.meals summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:.9375rem;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
 .meals summary::after{content:"";width:7px;height:7px;margin-top:-4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
 .meals details[open] summary::after{margin-top:4px;transform:rotate(-135deg)}
 .meals li details p{margin-top:4px;font-size:.9375rem;line-height:1.6}
@@ -94,97 +160,10 @@ h3{font-size:1.0625rem;font-weight:600;line-height:1.3;letter-spacing:-.02em}
 .meals thead th{border-top:0;font-weight:600}
 .meals .sub th,.meals .sub td{padding-top:0;border-top:0;color:var(--soft)}
 
-.heat{overflow:hidden;background:#000;color:#fff;text-align:center;padding-top:clamp(80px,11vw,152px)}
-.heat h2{max-width:17em;margin-inline:auto;padding-inline:24px}
-.heat h2 span{color:#98A6B4}
-.heat img{position:relative;left:50%;width:clamp(480px,82vw,1060px);max-width:none;margin:clamp(40px,4vw,56px) 0 clamp(-60px,-4vw,-24px);transform:translateX(-50%)}
-
-.order{background:var(--ice);padding-block:clamp(72px,10vw,136px)}
-/* Options on the left, a buy box on the right that stays in view, as on a big retailer's product page. */
-.order .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"head sum" "opts sum";grid-template-rows:auto 1fr;gap:0 64px;align-items:start}
-.order h2{grid-area:head}
-.opts{grid-area:opts;margin-top:clamp(36px,4vw,48px)}
-.sum{grid-area:sum;position:sticky;top:96px;scroll-margin-top:16px;padding:clamp(24px,3vw,36px);border-radius:28px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
-fieldset{min-width:0;margin:0;padding:0;border:0}
-legend,.inside h3{padding:0;font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:-.025em}
-legend{margin-bottom:16px}
-/* Every box size is a visible button with its price per meal, so the best value is plain without sums. */
-.sizegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.size{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:16px 16px 14px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .15s}
-.size:hover{box-shadow:inset 0 0 0 1px var(--soft)}
-.size.is-on{box-shadow:inset 0 0 0 2.5px var(--ink)}
-.size input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.size:has(:focus-visible){outline:3px solid var(--hot);outline-offset:3px}
-.size b{font-size:1.25rem;font-weight:600;line-height:1.15;letter-spacing:-.03em}
-.size span{margin-top:10px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
-.size small{color:var(--soft);font-size:.875rem;line-height:1.35;font-variant-numeric:tabular-nums}
-.size em{margin-top:10px;padding:3px 9px;border-radius:999px;background:var(--ice);font-size:.8125rem;font-style:normal;font-weight:600;line-height:1.35;white-space:nowrap}
-.inside{margin-top:clamp(36px,4vw,48px)}
-.mixline{margin-top:8px}
-.mixline b{display:block;font-weight:600;letter-spacing:-.015em}
-.mixline span{display:block;color:var(--soft)}
-/* Choosing your own meals is one tap away, not in the way. */
-.own{margin-top:18px}
-.own summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:.9375rem;cursor:pointer;list-style:none;transition:box-shadow .15s}
-.own summary:hover{box-shadow:inset 0 0 0 1px var(--soft)}
-.own summary::-webkit-details-marker{display:none}
-.own summary::after{content:"";width:7px;height:7px;margin-top:-4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
-.own[open] summary::after{margin-top:4px;transform:rotate(-135deg)}
-.picks{margin-top:16px}
-.mix{min-height:44px;margin-top:6px;padding:0 2px;border:0;background:none;color:var(--ink);font:600 .9375rem Sora,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.picks ul{border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
-.picks li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 20px}
-.picks li+li{border-top:1px solid var(--line)}
-.picks li b{display:block;font-weight:600;line-height:1.3;letter-spacing:-.015em}
-.picks li small{display:block;margin-top:2px;color:var(--soft);font-size:.875rem;line-height:1.35}
-.step{display:flex;flex:none;align-items:center}
-.step button{position:relative;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;transition:border-color .15s}
-.step button::before,.step button.add::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;border-radius:1px;background:currentColor}
-.step button.add::after{transform:rotate(90deg)}
-.step button:hover{border-color:var(--soft)}
-.step button[aria-disabled=true]{border-color:var(--line);color:#B6C3CE;cursor:default}
-.step output{min-width:2.6ch;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
-.meter{height:6px;margin-top:20px;border-radius:3px;background:#D8E2EA;overflow:hidden}
-.meter i{display:block;width:100%;height:100%;border-radius:3px;background:var(--ink);transition:width .25s}
-.status{margin-top:10px;color:var(--soft);font-size:.9375rem}
-.status.todo{color:var(--ink);font-weight:600}
-/* The buy box: one-time or repeat, the arrival date, then the button. */
-.sumhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
-.sumhead h3{font-size:1.5rem;letter-spacing:-.035em}
-.tag{padding:3px 10px;border-radius:999px;background:var(--ice);font-size:.8125rem;font-weight:600;line-height:1.45}
-.plans{margin-top:18px}
-.plan{border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .15s}
-.plan+.plan{margin-top:10px}
-.plan:hover{box-shadow:inset 0 0 0 1px var(--soft)}
-.plan.is-on{box-shadow:inset 0 0 0 2.5px var(--ink)}
-.plan>label{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:0 12px;padding:16px;cursor:pointer}
-.plan>label input{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin:1px 0 0;border:2px solid #9DAFBE;border-radius:50%;background:#fff;cursor:pointer;transition:border .15s}
-.plan>label input:checked{border:7px solid var(--ink)}
-.plan b,.plan strong{font-weight:600;line-height:1.35;letter-spacing:-.015em}
-.plan strong{font-size:1.125rem;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
-.plan small{grid-column:2/-1;margin-top:2px;color:var(--soft);font-size:.9375rem;line-height:1.4;font-variant-numeric:tabular-nums}
-.more{padding:0 16px 16px}
-.weeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.weeks label{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:.9375rem;font-weight:600;letter-spacing:-.01em;transition:background-color .15s,color .15s}
-.weeks label.is-on{background:var(--ink);box-shadow:none;color:#fff}
-.weeks i{font-style:normal}
-.weeks input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.weeks label:has(:focus-visible),.arrive:has(:focus-visible){outline:3px solid var(--hot);outline-offset:3px}
-.then{margin-top:12px;color:var(--soft);font-size:.9375rem;line-height:1.45;text-wrap:pretty}
-.arrive{position:relative;display:flex;align-items:center;margin-top:10px;padding-left:18px;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line)}
-.arrive:hover{box-shadow:inset 0 0 0 1px var(--soft)}
-.arrive span{flex:none;color:var(--soft)}
-.arrive select{flex:1;min-width:0;height:56px;margin:0;padding:0 40px 0 8px;border:0;border-radius:18px;outline:0;-webkit-appearance:none;appearance:none;background:none;color:var(--ink);font:600 1rem Sora,system-ui,sans-serif;letter-spacing:-.015em;cursor:pointer}
-.arrive select option{color:#0E2A47;background:#fff;font-weight:400}
-.arrive::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);pointer-events:none}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.order .btn{display:block;margin-top:18px;padding-block:19px}
-.order .btn[aria-disabled]{background:#CBD5DE;color:var(--ink);cursor:default}
-
 /* After paying, Stripe sends the customer back to ?order=<checkout id> and the page shows their order in place of the shop. */
 .done{display:none;background:var(--ice);padding-block:clamp(56px,9vw,112px) clamp(72px,10vw,136px)}
 .ordered .done{display:block}
-.ordered .hero,.ordered .meals,.ordered .heat,.ordered .order,.ordered .bar,.ordered .nav nav,.ordered .nav .btn{display:none}
+.ordered .shop,.ordered .meals,.ordered .bar,.ordered .nav nav,.ordered .nav .btn{display:none}
 .done .wrap{max-width:720px}
 .tick{display:block;width:56px;height:56px;margin-bottom:28px}
 .done h2{font-size:clamp(2.25rem,7vw,4rem);line-height:1.05}
@@ -195,16 +174,15 @@ legend{margin-bottom:16px}
 .got li+li{border-top:1px solid var(--line)}
 .got b{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
 .done .next{max-width:34em;margin-top:28px;text-wrap:pretty}
-.done .next+.next{margin-top:14px}
 .done .next a{text-underline-offset:3px}
 .done .btn{margin-top:32px;background:var(--ink)}
 .done .btn:hover{background:#1D4168}
 
-.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;align-items:start;padding-block:clamp(72px,10vw,136px)}
+.faq{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:28px 64px;align-items:start;padding-bottom:clamp(72px,9vw,120px)}
+.ordered .faq{padding-top:clamp(56px,8vw,96px)}
 .faq details{border-top:1px solid var(--line)}
 .faq details:last-of-type{border-bottom:1px solid var(--line)}
-.faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;font-weight:600;line-height:1.35;letter-spacing:-.015em;cursor:pointer;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;font-weight:600;line-height:1.35;letter-spacing:-.015em}
 .faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat;color:var(--soft);transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{max-width:38em;padding:0 32px 22px 0;color:var(--soft)}
@@ -220,174 +198,170 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 footer a.i{justify-content:center;width:44px}
 footer p a.i:first-of-type{margin-left:12px}
 
-/* Phones: a floating bar keeps ordering one tap away whenever neither order button is on screen. */
-.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;display:none;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 24px;border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);box-shadow:0 10px 36px rgba(14,42,71,.24),0 0 0 1px rgba(14,42,71,.07);visibility:hidden;transform:translateY(calc(100% + 48px));transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
-.bar.show{visibility:visible;transform:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.bar p{line-height:1.25}
+/* Phones: once the button has scrolled away, a bar at the bottom keeps the price and the button in reach. */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:none;align-items:center;justify-content:space-between;gap:16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px)) 24px;border-top:1px solid var(--line);background:#fff;visibility:hidden;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+.bar.show{visibility:visible;transform:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.bar p{line-height:1.3}
 .bar b{display:block;font-weight:600;letter-spacing:-.02em}
 .bar span{color:var(--soft);font-size:.8125rem}
-.bar .btn{padding:14px 28px}
+.bar .btn{flex:none;padding:15px 26px}
 
 @media (max-width:820px){
+  .nav{background:rgba(238,244,248,.86)}
   .nav nav,.nav .btn{display:none}
   .logo{margin-inline:auto}
+  .shop .wrap{grid-template-columns:minmax(0,1fr);padding-top:0}
+  .gallery{position:relative;top:0;margin-inline:-24px}
+  .slides,.slides:focus-visible{border-radius:0}
+  .slides li{height:clamp(270px,74vw,420px);min-height:0}
+  .slides .whole img{padding:2px 0 16px;filter:drop-shadow(0 12px 16px rgba(14,42,71,.24))}
+  .thumbs{justify-content:center;gap:0;margin-top:4px}
+  .thumbs button{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:none}
+  .thumbs button::before{content:"";width:7px;height:7px;border-radius:50%;background:#B6C3CE;transition:background-color .2s}
+  .thumbs button[aria-current]::before{background:var(--ink)}
+  .thumbs img,.thumbs button[aria-current]::after{display:none}
+  .buy{margin-top:8px}
+  .points{margin-top:12px}
+  .sizes{margin-top:20px}
+  .plans,.buy .btn{margin-top:16px}
   .meals ul{grid-template-columns:minmax(0,1fr);gap:32px}
-  .shot img{border-radius:24px}
-  .shot h3{margin-top:16px;font-size:1.25rem}
-  .order .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "opts" "sum";grid-template-rows:auto;gap:0}
-  .sum{position:static;margin-top:40px}
+  .meals li:not(.shot){padding-top:20px}
+  .shot img{border-radius:20px}
+  .shot h3{margin-top:14px}
   .faq{grid-template-columns:minmax(0,1fr)}
   .bar{display:flex}
-  footer .wrap{padding-bottom:100px}
+  footer .wrap{padding-bottom:104px}
 }
-@media (max-width:600px){
+@media (max-width:389px){
+  .wrap{padding-inline:16px}
+  .gallery{margin-inline:-16px}
+  .sizegrid{gap:6px}
+  .size small{font-size:.6875rem;letter-spacing:-.02em}
+  .row,.picks{padding-left:14px}
+  .plan>label{gap:0 10px;padding-inline:14px}
+  .bar{padding-left:16px}
+}
+@media (max-width:339px){
   .sizegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:520px){
-  .sum{padding:20px}
-  .plan>label{gap:0 10px;padding:16px 14px}
-  .plan b{font-size:1rem;line-height:1.5}
-  .plan strong{font-size:1.0625rem;line-height:1.41}
-  .more{padding:0 14px 14px}
-  .size{padding:14px 12px 12px}
-  .size small{font-size:.8125rem}
-}
-@media (max-width:380px){
-  .sum{padding:16px}
-}
-@media (max-width:350px){
-  .weeks i{display:none}
-}
-@media (max-width:360px){
-  .size{padding-inline:10px}
-  .size b{font-size:1.125rem}
-  .size small{font-size:.75rem}
-  .picks li{padding-left:16px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
-<!-- Without JavaScript the builder can't work, so the page offers the 24-meal box in an even mix. -->
-<noscript><style>.opts,.plans,.arrive{display:none}</style></noscript>
+<!-- Without JavaScript the options can't work, so the page offers the 24-meal box with 4 of each dish. -->
+<noscript><style>fieldset,.own,#when,.thumbs{display:none!important}</style></noscript>
 <!-- Back from paying on Stripe: show the order view from the first paint, not after the shop flashes up. -->
 <script>if(/[?&]order=cs_(live|test)_\w+/.test(location.search))document.documentElement.classList.add('ordered')</script>
 </head>
 <body>
-<header class="nav"><div class="wrap"><a class="logo" href="#top" aria-label="MK Food home"><svg viewBox="270 150 480 730" aria-hidden="true"><path d="M286 385H436V430A50 50 0 0 1 386 480H336A50 50 0 0 1 286 430Z"/><rect x="338" y="470" width="44" height="390" rx="22"/><rect x="285" y="170" width="34" height="250" rx="17"/><rect x="343" y="170" width="34" height="250" rx="17"/><rect x="401" y="170" width="34" height="250" rx="17"/><path d="M630 170H680A50 50 0 0 1 730 220V490A50 50 0 0 1 700 536V540H630Z"/><rect x="660" y="520" width="40" height="340" rx="20"/></svg></a><nav aria-label="Main"><a href="#meals">Meals</a><a href="#faq">Questions</a></nav><a class="btn s" href="#order">Order</a></div></header>
+<header class="nav"><div class="wrap"><a class="logo" href="#top" aria-label="MK Food home"><svg viewBox="270 150 480 730" aria-hidden="true"><path d="M286 385H436V430A50 50 0 0 1 386 480H336A50 50 0 0 1 286 430Z"/><rect x="338" y="470" width="44" height="390" rx="22"/><rect x="285" y="170" width="34" height="250" rx="17"/><rect x="343" y="170" width="34" height="250" rx="17"/><rect x="401" y="170" width="34" height="250" rx="17"/><path d="M630 170H680A50 50 0 0 1 730 220V490A50 50 0 0 1 700 536V540H630Z"/><rect x="660" y="520" width="40" height="340" rx="20"/></svg></a><nav aria-label="Main"><a href="#meals">Meals</a><a href="#faq">Help</a></nav><a class="btn s" href="#order">Buy</a></div></header>
 
 <main id="top">
 
 <section class="done" id="done" aria-labelledby="done-h">
   <div class="wrap">
     <svg class="tick" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17.5 29l7 7L39 21.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h2 id="done-h">Thank you. <span>Your order is in.</span></h2>
+    <h2 id="done-h">Thank you. Your order is in.</h2>
     <p class="what"><b id="done-when" hidden></b><span id="done-what">Your payment went through.</span></p>
     <ul class="got" id="done-list" hidden></ul>
-    <p class="next">We'll be in touch with a time, so someone is in to put the meals straight in the freezer.</p>
-    <p class="next" id="done-next" hidden><span id="done-then"></span> <a href="/manage">Manage your deliveries</a></p>
-    <a class="btn" href="/">Back to MK Food</a>
+    <p class="next" id="done-next" hidden><span id="done-then"></span> <a href="/manage">Manage subscription</a></p>
+    <a class="btn" href="/">Continue shopping</a>
   </div>
 </section>
 
-<section class="hero">
-  <h1><span>High protein,</span> <span>low cost meals</span></h1>
-  <p class="lede">At least 38g of protein in every meal. From £4.27 each, delivered free in Milton Keynes.</p>
-  <a class="btn" id="start" href="#order">Order now</a>
-  <div class="stage"><div class="plate"><img id="plate" src="img/plate-1080.webp" srcset="img/plate-720.webp 720w, img/plate-1080.webp 1080w, img/plate-1440.webp 1440w" sizes="clamp(500px, 76vw, 1100px)" width="1440" height="1440" fetchpriority="high" alt="A plate of our beef chilli and rice, seen from above"></div></div>
-</section>
-
-<section class="meals wrap" id="meals" aria-labelledby="meals-h">
-  <h2 id="meals-h">Six dishes. <span>Mix them however you like.</span></h2>
-  <ul>
-    <li class="shot"><img src="img/chilli-1280.webp" srcset="img/chilli-800.webp 800w, img/chilli-1280.webp 1280w" sizes="(max-width:820px) calc(100vw - 48px), 550px" width="1280" height="960" loading="lazy" alt="Close-up of beef chilli with kidney beans on white rice"><h3>Beef Chilli &amp; Rice</h3><p>42g protein, 509 kcal</p><details><summary aria-label="Ingredients in Beef Chilli &amp; Rice">Ingredients</summary><p>Cooked rice (28%) [water, rice], chopped tomatoes [tomatoes, tomato juice, acidity regulator (citric acid)], beef mince (25%), kidney beans (16%), onion, red pepper, green pepper, tomato purée, garlic, rapeseed oil, salt, chilli powder, cumin, paprika, oregano, black pepper.</p><p>None of the 14 main allergens. May contain traces of celery, fish, milk, mustard or wheat.</p><table><thead><tr><th scope="col">Nutrition</th><th scope="col">Per meal (500g)</th><th scope="col">Per 100g</th></tr></thead><tbody><tr><th scope="row">Energy</th><td>2152kJ / 509kcal</td><td>430kJ / 102kcal</td></tr><tr><th scope="row">Fat</th><td>9.5g</td><td>1.9g</td></tr><tr class=sub><th scope="row">of which saturates</th><td>3.1g</td><td>0.6g</td></tr><tr><th scope="row">Carbohydrate</th><td>67g</td><td>13g</td></tr><tr class=sub><th scope="row">of which sugars</th><td>12g</td><td>2.4g</td></tr><tr><th scope="row">Fibre</th><td>11g</td><td>2.1g</td></tr><tr><th scope="row">Protein</th><td>42g</td><td>8.3g</td></tr><tr><th scope="row">Salt</th><td>1.6g</td><td>0.31g</td></tr></tbody></table></details></li>
-    <li class="shot"><img src="img/pasta-1024.webp" srcset="img/pasta-800.webp 800w, img/pasta-1024.webp 1024w" sizes="(max-width:820px) calc(100vw - 48px), 550px" width="1024" height="768" loading="lazy" alt="Close-up of beef bolognese with penne pasta and a fork"><h3>Beef Bolognese</h3><p>43g protein, 517 kcal</p><details><summary aria-label="Ingredients in Beef Bolognese">Ingredients</summary><p>Cooked penne (30%) [water, durum <b>wheat</b> semolina], chopped tomatoes [tomatoes, tomato juice, acidity regulator (citric acid)], beef mince (27%), onion, carrot, <b>celery</b>, Cheddar cheese (<b>milk</b>), tomato purée, garlic, rapeseed oil, salt, oregano, basil, black pepper.</p><p>Contains <b>celery</b>, <b>milk</b> and <b>wheat</b>. May contain traces of fish or mustard.</p><table><thead><tr><th scope="col">Nutrition</th><th scope="col">Per meal (460g)</th><th scope="col">Per 100g</th></tr></thead><tbody><tr><th scope="row">Energy</th><td>2183kJ / 517kcal</td><td>475kJ / 112kcal</td></tr><tr><th scope="row">Fat</th><td>14g</td><td>3.0g</td></tr><tr class=sub><th scope="row">of which saturates</th><td>5.7g</td><td>1.2g</td></tr><tr><th scope="row">Carbohydrate</th><td>59g</td><td>13g</td></tr><tr class=sub><th scope="row">of which sugars</th><td>13g</td><td>2.8g</td></tr><tr><th scope="row">Fibre</th><td>7.1g</td><td>1.5g</td></tr><tr><th scope="row">Protein</th><td>43g</td><td>9.3g</td></tr><tr><th scope="row">Salt</th><td>1.7g</td><td>0.37g</td></tr></tbody></table></details></li>
-    <li><h3>Chicken Tikka &amp; Rice</h3><p>42g protein, 469 kcal</p><details><summary aria-label="Ingredients in Chicken Tikka &amp; Rice">Ingredients</summary><p>Cooked rice (37%) [water, rice], chicken breast (29%), chopped tomatoes [tomatoes, tomato juice, acidity regulator (citric acid)], onion, low-fat yogurt (<b>milk</b>), tomato purée, lemon juice, ginger, rapeseed oil, garlic, coriander leaf, garam masala, salt, cumin, paprika, turmeric, chilli powder.</p><p>Contains <b>milk</b>. May contain traces of celery, fish, mustard or wheat.</p><table><thead><tr><th scope="col">Nutrition</th><th scope="col">Per meal (460g)</th><th scope="col">Per 100g</th></tr></thead><tbody><tr><th scope="row">Energy</th><td>1989kJ / 469kcal</td><td>432kJ / 102kcal</td></tr><tr><th scope="row">Fat</th><td>6.7g</td><td>1.4g</td></tr><tr class=sub><th scope="row">of which saturates</th><td>1.0g</td><td>0.2g</td></tr><tr><th scope="row">Carbohydrate</th><td>64g</td><td>14g</td></tr><tr class=sub><th scope="row">of which sugars</th><td>11g</td><td>2.5g</td></tr><tr><th scope="row">Fibre</th><td>3.9g</td><td>0.9g</td></tr><tr><th scope="row">Protein</th><td>42g</td><td>9.1g</td></tr><tr><th scope="row">Salt</th><td>1.5g</td><td>0.33g</td></tr></tbody></table></details></li>
-    <li><h3>Chicken Katsu Curry</h3><p>42g protein, 520 kcal</p><details><summary aria-label="Ingredients in Chicken Katsu Curry">Ingredients</summary><p>Cooked rice (36%) [water, rice], chicken breast (31%), light coconut milk [coconut extract, water], onion, carrot, honey, ginger, rapeseed oil, garlic, cornflour, curry powder (contains <b>mustard</b>), salt, turmeric.</p><p>Contains <b>mustard</b>. May contain traces of celery, fish, milk or wheat.</p><table><thead><tr><th scope="col">Nutrition</th><th scope="col">Per meal (470g)</th><th scope="col">Per 100g</th></tr></thead><tbody><tr><th scope="row">Energy</th><td>2200kJ / 520kcal</td><td>468kJ / 111kcal</td></tr><tr><th scope="row">Fat</th><td>11g</td><td>2.4g</td></tr><tr class=sub><th scope="row">of which saturates</th><td>5.1g</td><td>1.1g</td></tr><tr><th scope="row">Carbohydrate</th><td>67g</td><td>14g</td></tr><tr class=sub><th scope="row">of which sugars</th><td>11g</td><td>2.3g</td></tr><tr><th scope="row">Fibre</th><td>5.0g</td><td>1.1g</td></tr><tr><th scope="row">Protein</th><td>42g</td><td>8.8g</td></tr><tr><th scope="row">Salt</th><td>1.4g</td><td>0.29g</td></tr></tbody></table></details></li>
-    <li><h3>Salmon &amp; Sweet Potato Bake</h3><p>40g protein, 495 kcal</p><details><summary aria-label="Ingredients in Salmon &amp; Sweet Potato Bake">Ingredients</summary><p>Salmon (<b>fish</b>) (33%), sweet potato (24%), skimmed <b>milk</b>, broccoli, Cheddar cheese (<b>milk</b>), cornflour, lemon juice, garlic, salt, dill, black pepper.</p><p>Contains <b>fish</b> and <b>milk</b>. May contain traces of celery, mustard or wheat.</p><table><thead><tr><th scope="col">Nutrition</th><th scope="col">Per meal (380g)</th><th scope="col">Per 100g</th></tr></thead><tbody><tr><th scope="row">Energy</th><td>2076kJ / 495kcal</td><td>546kJ / 130kcal</td></tr><tr><th scope="row">Fat</th><td>25g</td><td>6.5g</td></tr><tr class=sub><th scope="row">of which saturates</th><td>6.9g</td><td>1.8g</td></tr><tr><th scope="row">Carbohydrate</th><td>31g</td><td>8.1g</td></tr><tr class=sub><th scope="row">of which sugars</th><td>11g</td><td>2.9g</td></tr><tr><th scope="row">Fibre</th><td>6.6g</td><td>1.7g</td></tr><tr><th scope="row">Protein</th><td>40g</td><td>10g</td></tr><tr><th scope="row">Salt</th><td>1.7g</td><td>0.45g</td></tr></tbody></table></details></li>
-    <li><h3>Cheddar &amp; Bacon Pasta Bake</h3><p>43g protein, 538 kcal</p><details><summary aria-label="Ingredients in Cheddar &amp; Bacon Pasta Bake">Ingredients</summary><p>Cooked penne [water, durum <b>wheat</b> semolina], skimmed <b>milk</b>, cottage cheese (<b>milk</b>), smoked bacon medallions (17%) [pork, salt, preservatives (sodium nitrite, potassium nitrate), antioxidant (sodium ascorbate)], Cheddar cheese (<b>milk</b>) (8%), cornflour, <b>mustard</b> powder, black pepper.</p><p>Contains <b>milk</b>, <b>mustard</b> and <b>wheat</b>. May contain traces of celery or fish.</p><table><thead><tr><th scope="col">Nutrition</th><th scope="col">Per meal (420g)</th><th scope="col">Per 100g</th></tr></thead><tbody><tr><th scope="row">Energy</th><td>2270kJ / 538kcal</td><td>540kJ / 128kcal</td></tr><tr><th scope="row">Fat</th><td>15g</td><td>3.6g</td></tr><tr class=sub><th scope="row">of which saturates</th><td>7.6g</td><td>1.8g</td></tr><tr><th scope="row">Carbohydrate</th><td>62g</td><td>15g</td></tr><tr class=sub><th scope="row">of which sugars</th><td>9.8g</td><td>2.3g</td></tr><tr><th scope="row">Fibre</th><td>3.1g</td><td>0.7g</td></tr><tr><th scope="row">Protein</th><td>43g</td><td>10g</td></tr><tr><th scope="row">Salt</th><td>2.9g</td><td>0.69g</td></tr></tbody></table></details></li>
-  </ul>
-</section>
-
-<section class="heat" aria-labelledby="heat-h">
-  <h2 id="heat-h">Microwave from frozen. <span>No prep.</span></h2>
-  <img src="img/tub-1600.webp" srcset="img/tub-700.webp 700w, img/tub-1000.webp 1000w, img/tub-1600.webp 1600w" sizes="clamp(480px, 82vw, 1060px)" width="1600" height="833" loading="lazy" alt="A tub of beef bolognese pasta with melted cheese on top">
-</section>
-
-<!-- ORDERING
+<!-- THE PRODUCT, in the order Amazon, Walmart, Tesco and Ocado use: photos, name, key points, price, options, delivery date, button.
      Each box: value = meals, data-total = one-time price in pounds with delivery included, data-link = its checkout.
      data-sub = the subscribe price (10% less), data-sub-2 and data-sub-4 = the checkouts for every 2 and every 4 weeks.
      The checkouts are Payment Links in the MK Food Stripe account. They collect the delivery address, phone and notes.
-     The chosen meals and arrival day go with the payment as the checkout's client_reference_id, for example
+     The chosen meals and delivery day go with the payment as the checkout's client_reference_id, for example
      24meals-Chilli4-Bolognese4-Tikka4-Katsu4-Salmon4-PastaBake4-Day20270105. After paying, Stripe sends the customer
      back to /?order=<checkout id>, which shows their order. Subscribers manage their deliveries at /manage.
-     Prices here are plain HTML: keep them in step with Stripe. Each "Save" figure compares that box's price per meal
-     with the 6-meal box's, rounded down. Arrival days are set at the top of the script (LEAD, CLOSED, NODAY). -->
-<section class="order" id="order" aria-labelledby="order-h">
+     Prices here are plain HTML: keep them in step with Stripe. Delivery days are set at the top of the script (LEAD, CLOSED, NODAY). -->
+<section class="shop" id="order" aria-labelledby="name">
   <div class="wrap">
-    <h2 id="order-h">Choose your box. <span>Free delivery in Milton&nbsp;Keynes.</span></h2>
-    <div class="opts">
-      <fieldset class="sizes">
-        <legend>How many meals?</legend>
-        <div class="sizegrid">
-        <label class="size"><input id="size-6" type="radio" name="size" value="6" data-total="39" data-link="https://buy.stripe.com/8x2cN50hae9W73fffl48003" data-sub="35.10" data-sub-2="https://buy.stripe.com/3cI6oHbZS8PCfzL3wD48009" data-sub-4="https://buy.stripe.com/28EaEX3tmgi487jaZ54800a" autocomplete="off" aria-label="6 meals, £39, £6.50 a meal"><b>6 meals</b><span>£39</span><small>£6.50 a meal</small></label>
-        <label class="size"><input id="size-12" type="radio" name="size" value="12" data-total="69" data-link="https://buy.stripe.com/8x214nbZSe9W2MZ1ov48004" data-sub="62.10" data-sub-2="https://buy.stripe.com/28EaEXd3W0j673f3wD4800b" data-sub-4="https://buy.stripe.com/4gM5kD8NG4zm3R33wD4800c" autocomplete="off" aria-label="12 meals, £69, £5.75 a meal, save 11%"><b>12 meals</b><span>£69</span><small>£5.75 a meal</small><em>Save 11%</em></label>
-        <label class="size is-on"><input id="size-24" type="radio" name="size" value="24" data-total="115" data-link="https://buy.stripe.com/fZu6oH5Bu3vi1IV2sz48006" data-sub="103.50" data-sub-2="https://buy.stripe.com/5kQcN5aVO7LyevHgjp4800d" data-sub-4="https://buy.stripe.com/cNibJ1e80c1O2MZ3wD4800e" autocomplete="off" checked aria-label="24 meals, £115, £4.79 a meal, save 26%"><b>24 meals</b><span>£115</span><small>£4.79 a meal</small><em>Save 26%</em></label>
-        <label class="size"><input id="size-48" type="radio" name="size" value="48" data-total="205" data-link="https://buy.stripe.com/4gM8wP0ha9TG1IV9V148008" data-sub="184.50" data-sub-2="https://buy.stripe.com/aFaaEX4xq5Dq2MZ9V14800f" data-sub-4="https://buy.stripe.com/5kQeVd2pi9TG87j1ov4800g" autocomplete="off" aria-label="48 meals, £205, £4.27 a meal, save 34%"><b>48 meals</b><span>£205</span><small>£4.27 a meal</small><em>Save 34%</em></label>
-        </div>
-      </fieldset>
-      <div class="inside">
-        <h3>In your box</h3>
-        <p class="mixline"><b id="mix-name">A bit of everything</b><span id="mix-what">4 of each of our 6 dishes</span></p>
-        <details class="own" id="own">
-          <summary>Choose my own meals</summary>
-          <div class="picks" role="group" aria-label="Your meals">
-            <ul id="picks">
-            <li data-dish="chilli" data-short="Chilli" data-code="Chilli"><span><b>Beef Chilli &amp; Rice</b><small>42g protein, 509 kcal</small></span><span class="step"><button type="button" class="less" aria-label="Remove one Beef Chilli &amp; Rice"></button><output>4</output><button type="button" class="add" aria-label="Add one Beef Chilli &amp; Rice"></button></span></li>
-            <li data-dish="bolognese" data-short="Bolognese" data-code="Bolognese"><span><b>Beef Bolognese</b><small>43g protein, 517 kcal</small></span><span class="step"><button type="button" class="less" aria-label="Remove one Beef Bolognese"></button><output>4</output><button type="button" class="add" aria-label="Add one Beef Bolognese"></button></span></li>
-            <li data-dish="tikka" data-short="Tikka" data-code="Tikka"><span><b>Chicken Tikka &amp; Rice</b><small>42g protein, 469 kcal</small></span><span class="step"><button type="button" class="less" aria-label="Remove one Chicken Tikka &amp; Rice"></button><output>4</output><button type="button" class="add" aria-label="Add one Chicken Tikka &amp; Rice"></button></span></li>
-            <li data-dish="katsu" data-short="Katsu" data-code="Katsu"><span><b>Chicken Katsu Curry</b><small>42g protein, 520 kcal</small></span><span class="step"><button type="button" class="less" aria-label="Remove one Chicken Katsu Curry"></button><output>4</output><button type="button" class="add" aria-label="Add one Chicken Katsu Curry"></button></span></li>
-            <li data-dish="salmon" data-short="Salmon bake" data-code="Salmon"><span><b>Salmon &amp; Sweet Potato Bake</b><small>40g protein, 495 kcal</small></span><span class="step"><button type="button" class="less" aria-label="Remove one Salmon &amp; Sweet Potato Bake"></button><output>4</output><button type="button" class="add" aria-label="Add one Salmon &amp; Sweet Potato Bake"></button></span></li>
-            <li data-dish="bake" data-short="Pasta bake" data-code="PastaBake"><span><b>Cheddar &amp; Bacon Pasta Bake</b><small>43g protein, 538 kcal</small></span><span class="step"><button type="button" class="less" aria-label="Remove one Cheddar &amp; Bacon Pasta Bake"></button><output>4</output><button type="button" class="add" aria-label="Add one Cheddar &amp; Bacon Pasta Bake"></button></span></li>
-            </ul>
-            <div class="meter" aria-hidden="true"><i id="meter"></i></div>
-            <p class="status" id="status" aria-live="polite">24 of 24 meals chosen</p>
-            <button type="button" class="mix" id="evenmix" hidden>Back to a bit of everything</button>
-          </div>
-        </details>
+    <div class="gallery">
+      <ul class="slides" id="slides" tabindex="0" aria-label="Photos">
+        <li class="whole"><img src="img/plate-1080.webp" srcset="img/plate-720.webp 720w, img/plate-1080.webp 1080w, img/plate-1440.webp 1440w" sizes="(max-width:820px) 74vw, 540px" width="1440" height="1440" fetchpriority="high" alt="A plate of our beef chilli and rice, seen from above"></li>
+        <li class="tub"><img src="img/tub-1000.webp" srcset="img/tub-700.webp 700w, img/tub-1000.webp 1000w, img/tub-1600.webp 1600w" sizes="(max-width:820px) 90vw, 530px" width="1600" height="833" loading="lazy" alt="A tub of our beef bolognese with melted cheese on top"></li>
+        <li><img src="img/pasta-1024.webp" srcset="img/pasta-800.webp 800w, img/pasta-1024.webp 1024w" sizes="(max-width:820px) 100vw, 750px" width="1024" height="768" loading="lazy" alt="Close-up of our beef bolognese with penne"></li>
+        <li><img src="img/chilli-1280.webp" srcset="img/chilli-800.webp 800w, img/chilli-1280.webp 1280w" sizes="(max-width:820px) 100vw, 750px" width="1280" height="960" loading="lazy" alt="Close-up of our beef chilli on white rice"></li>
+      </ul>
+      <div class="thumbs" id="thumbs">
+        <button type="button" aria-label="Photo 1" aria-current="true"><img src="img/t-plate.webp" width="160" height="160" alt=""></button>
+        <button type="button" aria-label="Photo 2"><img src="img/t-tub.webp" width="160" height="160" loading="lazy" alt=""></button>
+        <button type="button" aria-label="Photo 3"><img src="img/t-pasta.webp" width="160" height="160" loading="lazy" alt=""></button>
+        <button type="button" aria-label="Photo 4"><img src="img/t-chilli.webp" width="160" height="160" loading="lazy" alt=""></button>
       </div>
     </div>
-    <div class="sum" id="sum">
-      <div class="sumhead"><h3 id="sum-what">24 meals</h3><span class="tag" id="again" hidden>Same as your last order</span></div>
+    <div class="buy">
+      <h1 id="name"><span>High protein,</span> <span>low cost meals</span></h1>
+      <ul class="points">
+        <li>38g+ protein in every meal</li>
+        <li>Microwave from frozen</li>
+        <li>Free delivery in Milton Keynes</li>
+      </ul>
+      <noscript><p class="sizes"><b>24 meals, £115</b></p></noscript>
+      <fieldset class="sizes">
+        <legend class="vh">How many meals?</legend>
+        <div class="sizegrid">
+        <label class="size"><input id="size-6" type="radio" name="size" value="6" data-total="39" data-link="https://buy.stripe.com/8x2cN50hae9W73fffl48003" data-sub="35.10" data-sub-2="https://buy.stripe.com/3cI6oHbZS8PCfzL3wD48009" data-sub-4="https://buy.stripe.com/28EaEX3tmgi487jaZ54800a" autocomplete="off" aria-label="6 meals, £39, £6.50 each"><b>6</b><i>meals</i><span>£39</span><small>£6.50 each</small></label>
+        <label class="size"><input id="size-12" type="radio" name="size" value="12" data-total="69" data-link="https://buy.stripe.com/8x214nbZSe9W2MZ1ov48004" data-sub="62.10" data-sub-2="https://buy.stripe.com/28EaEXd3W0j673f3wD4800b" data-sub-4="https://buy.stripe.com/4gM5kD8NG4zm3R33wD4800c" autocomplete="off" aria-label="12 meals, £69, £5.75 each"><b>12</b><i>meals</i><span>£69</span><small>£5.75 each</small></label>
+        <label class="size is-on"><input id="size-24" type="radio" name="size" value="24" data-total="115" data-link="https://buy.stripe.com/fZu6oH5Bu3vi1IV2sz48006" data-sub="103.50" data-sub-2="https://buy.stripe.com/5kQcN5aVO7LyevHgjp4800d" data-sub-4="https://buy.stripe.com/cNibJ1e80c1O2MZ3wD4800e" autocomplete="off" checked aria-label="24 meals, £115, £4.79 each"><b>24</b><i>meals</i><span>£115</span><small>£4.79 each</small></label>
+        <label class="size"><input id="size-48" type="radio" name="size" value="48" data-total="205" data-link="https://buy.stripe.com/4gM8wP0ha9TG1IV9V148008" data-sub="184.50" data-sub-2="https://buy.stripe.com/aFaaEX4xq5Dq2MZ9V14800f" data-sub-4="https://buy.stripe.com/5kQeVd2pi9TG87j1ov4800g" autocomplete="off" aria-label="48 meals, £205, £4.27 each"><b>48</b><i>meals</i><span>£205</span><small>£4.27 each</small></label>
+        </div>
+      </fieldset>
+      <details class="own" id="own">
+        <summary class="row"><span>Meals</span><b id="mix">4 of each dish</b></summary>
+        <div class="picks" role="group" aria-label="Your meals">
+          <ul id="picks">
+          <li data-dish="chilli" data-code="Chilli"><b>Beef Chilli &amp; Rice</b><span class="step"><button type="button" class="less" aria-label="Remove one Beef Chilli &amp; Rice"></button><output>4</output><button type="button" class="add" aria-label="Add one Beef Chilli &amp; Rice"></button></span></li>
+          <li data-dish="bolognese" data-code="Bolognese"><b>Beef Bolognese</b><span class="step"><button type="button" class="less" aria-label="Remove one Beef Bolognese"></button><output>4</output><button type="button" class="add" aria-label="Add one Beef Bolognese"></button></span></li>
+          <li data-dish="tikka" data-code="Tikka"><b>Chicken Tikka &amp; Rice</b><span class="step"><button type="button" class="less" aria-label="Remove one Chicken Tikka &amp; Rice"></button><output>4</output><button type="button" class="add" aria-label="Add one Chicken Tikka &amp; Rice"></button></span></li>
+          <li data-dish="katsu" data-code="Katsu"><b>Chicken Katsu Curry</b><span class="step"><button type="button" class="less" aria-label="Remove one Chicken Katsu Curry"></button><output>4</output><button type="button" class="add" aria-label="Add one Chicken Katsu Curry"></button></span></li>
+          <li data-dish="salmon" data-code="Salmon"><b>Salmon &amp; Sweet Potato Bake</b><span class="step"><button type="button" class="less" aria-label="Remove one Salmon &amp; Sweet Potato Bake"></button><output>4</output><button type="button" class="add" aria-label="Add one Salmon &amp; Sweet Potato Bake"></button></span></li>
+          <li data-dish="bake" data-code="PastaBake"><b>Cheddar &amp; Bacon Pasta Bake</b><span class="step"><button type="button" class="less" aria-label="Remove one Cheddar &amp; Bacon Pasta Bake"></button><output>4</output><button type="button" class="add" aria-label="Add one Cheddar &amp; Bacon Pasta Bake"></button></span></li>
+          </ul>
+          <div class="tally"><span id="status" aria-live="polite">24 of 24 meals chosen</span><button type="button" id="evenmix" hidden>Reset</button></div>
+        </div>
+      </details>
       <fieldset class="plans">
         <legend class="vh">One-time or subscribe?</legend>
         <div class="plan is-on" id="one">
-          <label><input type="radio" name="plan" id="plan-one" value="one" checked autocomplete="off"><b>One-time purchase</b><strong id="one-price">£115</strong><small id="one-each">£4.79 a meal</small></label>
+          <label><input type="radio" name="plan" id="plan-one" value="one" checked autocomplete="off"><b>One-time purchase</b><strong id="one-price">£115</strong></label>
         </div>
         <div class="plan" id="repeat">
-          <label><input type="radio" name="plan" id="plan-sub" value="sub" autocomplete="off"><b>Subscribe &amp; save</b><strong id="sub-price">£103.50</strong><small id="sub-each">10% off, £4.31 a meal</small></label>
+          <label><input type="radio" name="plan" id="plan-sub" value="sub" autocomplete="off"><b>Subscribe &amp; save 10%</b><strong id="sub-price">£103.50</strong></label>
           <div class="more" id="more" hidden>
-            <div class="weeks" role="radiogroup" aria-label="How often?">
-              <label><input type="radio" name="weeks" id="weeks-2" value="2" autocomplete="off"><span><i>Every </i>2 weeks</span></label>
-              <label class="is-on"><input type="radio" name="weeks" id="weeks-4" value="4" checked autocomplete="off"><span><i>Every </i>4 weeks</span></label>
-            </div>
-            <p class="then" id="then"></p>
+            <label class="row"><span>Deliver every</span><select id="weeks" autocomplete="off"><option value="2">2 weeks</option><option value="4" selected>4 weeks</option></select></label>
+            <p>Pause or cancel any time.</p>
           </div>
         </div>
       </fieldset>
-      <label class="arrive"><span id="day-label">Arrives</span><select id="day" autocomplete="off"></select></label>
-      <a class="btn" id="buy" href="https://buy.stripe.com/fZu6oH5Bu3vi1IV2sz48006?client_reference_id=24meals-Chilli4-Bolognese4-Tikka4-Katsu4-Salmon4-PastaBake4">Order 24 meals for £115</a>
+      <label class="row" id="when"><span id="day-label">Free delivery</span><select id="day" autocomplete="off"></select></label>
+      <a class="btn" id="buy" href="https://buy.stripe.com/fZu6oH5Bu3vi1IV2sz48006?client_reference_id=24meals-Chilli4-Bolognese4-Tikka4-Katsu4-Salmon4-PastaBake4">Buy now</a>
     </div>
   </div>
 </section>
 
+<section class="meals wrap" id="meals" aria-labelledby="meals-h">
+  <h2 id="meals-h">Six dishes</h2>
+  <ul>
+    <li class="shot"><img src="img/chilli-1280.webp" srcset="img/chilli-800.webp 800w, img/chilli-1280.webp 1280w" sizes="(max-width:820px) calc(100vw - 48px), 550px" width="1280" height="960" loading="lazy" alt="Close-up of beef chilli with kidney beans on white rice"><h3>Beef Chilli &amp; Rice</h3><p>Beef mince, kidney beans and peppers in a spiced tomato sauce, with rice.</p><p class="n">42g protein, 509 kcal</p><details><summary aria-label="Ingredients in Beef Chilli &amp; Rice">Ingredients</summary><p>Cooked rice (28%) [water, rice], chopped tomatoes [tomatoes, tomato juice, acidity regulator (citric acid)], beef mince (25%), kidney beans (16%), onion, red pepper, green pepper, tomato purée, garlic, rapeseed oil, salt, chilli powder, cumin, paprika, oregano, black pepper.</p><p>None of the 14 main allergens. May contain traces of celery, fish, milk, mustard or wheat.</p><table><thead><tr><th scope="col">Nutrition</th><th scope="col">Per meal (500g)</th><th scope="col">Per 100g</th></tr></thead><tbody><tr><th scope="row">Energy</th><td>2152kJ / 509kcal</td><td>430kJ / 102kcal</td></tr><tr><th scope="row">Fat</th><td>9.5g</td><td>1.9g</td></tr><tr class=sub><th scope="row">of which saturates</th><td>3.1g</td><td>0.6g</td></tr><tr><th scope="row">Carbohydrate</th><td>67g</td><td>13g</td></tr><tr class=sub><th scope="row">of which sugars</th><td>12g</td><td>2.4g</td></tr><tr><th scope="row">Fibre</th><td>11g</td><td>2.1g</td></tr><tr><th scope="row">Protein</th><td>42g</td><td>8.3g</td></tr><tr><th scope="row">Salt</th><td>1.6g</td><td>0.31g</td></tr></tbody></table></details></li>
+    <li class="shot"><img src="img/pasta-1024.webp" srcset="img/pasta-800.webp 800w, img/pasta-1024.webp 1024w" sizes="(max-width:820px) calc(100vw - 48px), 550px" width="1024" height="768" loading="lazy" alt="Close-up of beef bolognese with penne pasta and a fork"><h3>Beef Bolognese</h3><p>Beef mince, carrot and celery in a tomato and herb sauce, with penne and Cheddar.</p><p class="n">43g protein, 517 kcal</p><details><summary aria-label="Ingredients in Beef Bolognese">Ingredients</summary><p>Cooked penne (30%) [water, durum <b>wheat</b> semolina], chopped tomatoes [tomatoes, tomato juice, acidity regulator (citric acid)], beef mince (27%), onion, carrot, <b>celery</b>, Cheddar cheese (<b>milk</b>), tomato purée, garlic, rapeseed oil, salt, oregano, basil, black pepper.</p><p>Contains <b>celery</b>, <b>milk</b> and <b>wheat</b>. May contain traces of fish or mustard.</p><table><thead><tr><th scope="col">Nutrition</th><th scope="col">Per meal (460g)</th><th scope="col">Per 100g</th></tr></thead><tbody><tr><th scope="row">Energy</th><td>2183kJ / 517kcal</td><td>475kJ / 112kcal</td></tr><tr><th scope="row">Fat</th><td>14g</td><td>3.0g</td></tr><tr class=sub><th scope="row">of which saturates</th><td>5.7g</td><td>1.2g</td></tr><tr><th scope="row">Carbohydrate</th><td>59g</td><td>13g</td></tr><tr class=sub><th scope="row">of which sugars</th><td>13g</td><td>2.8g</td></tr><tr><th scope="row">Fibre</th><td>7.1g</td><td>1.5g</td></tr><tr><th scope="row">Protein</th><td>43g</td><td>9.3g</td></tr><tr><th scope="row">Salt</th><td>1.7g</td><td>0.37g</td></tr></tbody></table></details></li>
+    <li><h3>Chicken Tikka &amp; Rice</h3><p>Chicken breast in a tomato, yogurt and garam masala sauce, with rice.</p><p class="n">42g protein, 469 kcal</p><details><summary aria-label="Ingredients in Chicken Tikka &amp; Rice">Ingredients</summary><p>Cooked rice (37%) [water, rice], chicken breast (29%), chopped tomatoes [tomatoes, tomato juice, acidity regulator (citric acid)], onion, low-fat yogurt (<b>milk</b>), tomato purée, lemon juice, ginger, rapeseed oil, garlic, coriander leaf, garam masala, salt, cumin, paprika, turmeric, chilli powder.</p><p>Contains <b>milk</b>. May contain traces of celery, fish, mustard or wheat.</p><table><thead><tr><th scope="col">Nutrition</th><th scope="col">Per meal (460g)</th><th scope="col">Per 100g</th></tr></thead><tbody><tr><th scope="row">Energy</th><td>1989kJ / 469kcal</td><td>432kJ / 102kcal</td></tr><tr><th scope="row">Fat</th><td>6.7g</td><td>1.4g</td></tr><tr class=sub><th scope="row">of which saturates</th><td>1.0g</td><td>0.2g</td></tr><tr><th scope="row">Carbohydrate</th><td>64g</td><td>14g</td></tr><tr class=sub><th scope="row">of which sugars</th><td>11g</td><td>2.5g</td></tr><tr><th scope="row">Fibre</th><td>3.9g</td><td>0.9g</td></tr><tr><th scope="row">Protein</th><td>42g</td><td>9.1g</td></tr><tr><th scope="row">Salt</th><td>1.5g</td><td>0.33g</td></tr></tbody></table></details></li>
+    <li><h3>Chicken Katsu Curry</h3><p>Chicken breast, without breadcrumbs, in a mild katsu curry sauce, with rice.</p><p class="n">42g protein, 520 kcal</p><details><summary aria-label="Ingredients in Chicken Katsu Curry">Ingredients</summary><p>Cooked rice (36%) [water, rice], chicken breast (31%), light coconut milk [coconut extract, water], onion, carrot, honey, ginger, rapeseed oil, garlic, cornflour, curry powder (contains <b>mustard</b>), salt, turmeric.</p><p>Contains <b>mustard</b>. May contain traces of celery, fish, milk or wheat.</p><table><thead><tr><th scope="col">Nutrition</th><th scope="col">Per meal (470g)</th><th scope="col">Per 100g</th></tr></thead><tbody><tr><th scope="row">Energy</th><td>2200kJ / 520kcal</td><td>468kJ / 111kcal</td></tr><tr><th scope="row">Fat</th><td>11g</td><td>2.4g</td></tr><tr class=sub><th scope="row">of which saturates</th><td>5.1g</td><td>1.1g</td></tr><tr><th scope="row">Carbohydrate</th><td>67g</td><td>14g</td></tr><tr class=sub><th scope="row">of which sugars</th><td>11g</td><td>2.3g</td></tr><tr><th scope="row">Fibre</th><td>5.0g</td><td>1.1g</td></tr><tr><th scope="row">Protein</th><td>42g</td><td>8.8g</td></tr><tr><th scope="row">Salt</th><td>1.4g</td><td>0.29g</td></tr></tbody></table></details></li>
+    <li><h3>Salmon &amp; Sweet Potato Bake</h3><p>Salmon, sweet potato and broccoli in a lemon, dill and Cheddar sauce.</p><p class="n">40g protein, 495 kcal</p><details><summary aria-label="Ingredients in Salmon &amp; Sweet Potato Bake">Ingredients</summary><p>Salmon (<b>fish</b>) (33%), sweet potato (24%), skimmed <b>milk</b>, broccoli, Cheddar cheese (<b>milk</b>), cornflour, lemon juice, garlic, salt, dill, black pepper.</p><p>Contains <b>fish</b> and <b>milk</b>. May contain traces of celery, mustard or wheat.</p><table><thead><tr><th scope="col">Nutrition</th><th scope="col">Per meal (380g)</th><th scope="col">Per 100g</th></tr></thead><tbody><tr><th scope="row">Energy</th><td>2076kJ / 495kcal</td><td>546kJ / 130kcal</td></tr><tr><th scope="row">Fat</th><td>25g</td><td>6.5g</td></tr><tr class=sub><th scope="row">of which saturates</th><td>6.9g</td><td>1.8g</td></tr><tr><th scope="row">Carbohydrate</th><td>31g</td><td>8.1g</td></tr><tr class=sub><th scope="row">of which sugars</th><td>11g</td><td>2.9g</td></tr><tr><th scope="row">Fibre</th><td>6.6g</td><td>1.7g</td></tr><tr><th scope="row">Protein</th><td>40g</td><td>10g</td></tr><tr><th scope="row">Salt</th><td>1.7g</td><td>0.45g</td></tr></tbody></table></details></li>
+    <li><h3>Cheddar &amp; Bacon Pasta Bake</h3><p>Penne and smoked bacon in a Cheddar and mustard sauce.</p><p class="n">43g protein, 538 kcal</p><details><summary aria-label="Ingredients in Cheddar &amp; Bacon Pasta Bake">Ingredients</summary><p>Cooked penne [water, durum <b>wheat</b> semolina], skimmed <b>milk</b>, cottage cheese (<b>milk</b>), smoked bacon medallions (17%) [pork, salt, preservatives (sodium nitrite, potassium nitrate), antioxidant (sodium ascorbate)], Cheddar cheese (<b>milk</b>) (8%), cornflour, <b>mustard</b> powder, black pepper.</p><p>Contains <b>milk</b>, <b>mustard</b> and <b>wheat</b>. May contain traces of celery or fish.</p><table><thead><tr><th scope="col">Nutrition</th><th scope="col">Per meal (420g)</th><th scope="col">Per 100g</th></tr></thead><tbody><tr><th scope="row">Energy</th><td>2270kJ / 538kcal</td><td>540kJ / 128kcal</td></tr><tr><th scope="row">Fat</th><td>15g</td><td>3.6g</td></tr><tr class=sub><th scope="row">of which saturates</th><td>7.6g</td><td>1.8g</td></tr><tr><th scope="row">Carbohydrate</th><td>62g</td><td>15g</td></tr><tr class=sub><th scope="row">of which sugars</th><td>9.8g</td><td>2.3g</td></tr><tr><th scope="row">Fibre</th><td>3.1g</td><td>0.7g</td></tr><tr><th scope="row">Protein</th><td>43g</td><td>10g</td></tr><tr><th scope="row">Salt</th><td>2.9g</td><td>0.69g</td></tr></tbody></table></details></li>
+  </ul>
+</section>
+
 <section class="faq wrap" id="faq" aria-labelledby="faq-h">
-  <h2 id="faq-h">Questions</h2>
+  <h2 id="faq-h">Help</h2>
   <div>
-    <details><summary>When will my box arrive?</summary><p>On the day you pick when you order. We'll be in touch with a time, so someone is in to put the meals straight in the freezer. We deliver anywhere in Milton Keynes.</p></details>
-    <details><summary>How does Subscribe &amp; save work?</summary><p>The same box comes every 2 or 4 weeks for 10% less, and you pay for each one before it arrives. <a href="/manage">Manage your deliveries</a> to cancel any time, or to change your card or address.</p></details>
-    <details><summary>How do I cook them?</summary><p>Microwave from frozen, or defrost in the fridge overnight and heat in the oven. Full instructions are on each label.</p></details>
-    <details><summary>How long do they keep?</summary><p>Keep them in the freezer until you need them. The best-before date is printed on every meal.</p></details>
-    <details><summary>What about allergens?</summary><p>They're in bold in the ingredients under each of our <a href="#meals">six dishes</a>, and on every label. We cook all six in one kitchen, so any meal may contain traces of celery, fish, milk, mustard or wheat. They're not suitable if you have coeliac disease. If you have a serious allergy, email <a href="mailto:hello@mkfood.co.uk">hello@mkfood.co.uk</a> before you order.</p></details>
-    <details><summary>What if something isn't right?</summary><p>Email <a href="mailto:hello@mkfood.co.uk">hello@mkfood.co.uk</a> with a photo and we'll put it right.</p></details>
+    <details><summary>When will my order arrive?</summary><p>On the day you choose, anywhere in Milton Keynes.</p></details>
+    <details><summary>How does Subscribe &amp; save work?</summary><p>The same box comes every 2 or 4 weeks for 10% less. You pay for each box before it arrives. Pause, cancel, or change your card or address in <a href="/manage">Manage subscription</a>.</p></details>
+    <details><summary>How do I cook them?</summary><p>Microwave from frozen, stirring halfway, until they’re steaming hot all the way through. Times are on the label.</p></details>
+    <details><summary>How long do they keep?</summary><p>Keep them in the freezer. The best-before date is on the label.</p></details>
+    <details><summary>What about allergens?</summary><p>They’re in bold in each dish’s <a href="#meals">ingredients</a>. We cook all six in one kitchen, so any meal may contain traces of celery, fish, milk, mustard or wheat. They’re not suitable if you have coeliac disease. If you have a serious allergy, email <a href="mailto:hello@mkfood.co.uk">hello@mkfood.co.uk</a> before you order.</p></details>
+    <details><summary>What if something’s wrong with my order?</summary><p>Email <a href="mailto:hello@mkfood.co.uk">hello@mkfood.co.uk</a> and we’ll replace it or refund you.</p></details>
   </div>
 </section>
 </main>
@@ -397,14 +371,14 @@ footer p a.i:first-of-type{margin-left:12px}
   <p>© 2026 MK Food<a class="i" href="https://www.facebook.com/people/MK-Food/61581404455800/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3a5 5 0 0 0-5 5v3H6v4h3v8h4v-8h3l1-4h-4V9a1 1 0 0 1 1-1Z"/></svg></a><a class="i" href="https://www.instagram.com/mkfood___/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></p>
 </div></footer>
 
-<div class="bar" id="bar" inert><p><b id="bar-what">24 meals, £115</b><span id="bar-when">Free delivery</span></p><a class="btn" id="bar-buy" href="#order">Order</a></div>
+<div class="bar" id="bar" inert><p><b id="bar-what">24 meals, £115</b><span id="bar-when">Free delivery</span></p><a class="btn" id="bar-buy" href="#order">Buy now</a></div>
 
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
 var sizes=[].slice.call(document.querySelectorAll('input[name="size"]'));
 var dishes=[].slice.call(document.querySelectorAll('#picks li')).map(function(li){
-  return {id:li.getAttribute('data-dish'),code:li.getAttribute('data-code'),short:li.getAttribute('data-short'),name:li.querySelector('b').textContent,
+  return {id:li.getAttribute('data-dish'),code:li.getAttribute('data-code'),name:li.querySelector('b').textContent,
     out:li.querySelector('output'),less:li.querySelector('.less'),more:li.querySelector('.add')};
 });
 // The post or page a visitor came from (utm_source). It goes to Stripe at the end of the checkout's client_reference_id.
@@ -412,7 +386,7 @@ var REF=(/[?&]utm_source=([\w-]{1,40})/.exec(location.search)||[])[1]||'';
 // KEEP is the box a customer took to the checkout, LAST the last one they paid for. Both stay on their device.
 var KEEP='mkfood-order',LAST='mkfood-last',count={},arrive='';
 
-// ARRIVAL DAYS. The soonest is LEAD days after today, and customers can pick from the next DAYS delivery days.
+// DELIVERY DAYS. The soonest is LEAD days after today, and customers can pick from the next DAYS delivery days.
 // CLOSED = dates with no deliveries, as month-day. NODAY = weekdays with no deliveries, where 0 is Sunday: [0,1] is Sunday and Monday.
 var LEAD=3,DAYS=14,CLOSED=['12-24','12-25','12-26','01-01'],NODAY=[];
 var WEEKDAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -450,9 +424,8 @@ function picked(){for(var i=0;i<sizes.length;i++)if(sizes[i].checked)return size
 function chosen(){return dishes.reduce(function(a,d){return a+count[d.id]},0)}
 function plural(n,word){return n+' '+word+(n===1?'':'s')}
 function money(x){return '£'+(x%1?x.toFixed(2):x)}
-function perMeal(x,n){return '£'+(Math.round(Math.round(x*100)/n)/100).toFixed(2)+' a meal'}
 // Weeks between boxes: 2 or 4 for a subscription, 0 for a one-time purchase.
-function every(){return $('plan-sub').checked?($('weeks-2').checked?2:4):0}
+function every(){return $('plan-sub').checked?+$('weeks').value:0}
 // An even mix: n meals shared as equally as possible across the six dishes.
 function even(n){var k=dishes.length;dishes.forEach(function(d,i){count[d.id]=Math.floor(n/k)+(i<n%k?1:0)})}
 function isEven(n){var k=dishes.length;return dishes.every(function(d,i){return count[d.id]===Math.floor(n/k)+(i<n%k?1:0)})}
@@ -480,45 +453,39 @@ function draw(){
     d.less.setAttribute('aria-disabled',String(!count[d.id]));
     d.more.setAttribute('aria-disabled',String(have>=n));
   });
-  // What's in the box, in a line: the even mix by default, or the customer's own choice.
-  var ev=isEven(n);
+  // What's in the box, in a few words.
+  var ev=isEven(n),todo=gap>0?'Choose '+plural(gap,'more meal'):gap<0?'Remove '+plural(-gap,'meal'):'';
+  $('mix').textContent=todo||(!ev?'Your own mix':n%dishes.length?'A mix of all '+dishes.length:n/dishes.length+' of each dish');
+  $('status').textContent=todo||n+' of '+n+' meals chosen';
+  $('status').classList.toggle('todo',!!gap);
   $('evenmix').hidden=ev;
-  $('mix-name').textContent=ev?'A bit of everything':'Your own mix';
-  $('mix-what').textContent=ev
-    ?(n%dishes.length?'Our '+dishes.length+' dishes, shared as evenly as we can':n/dishes.length+' of each of our '+dishes.length+' dishes')
-    :gap>0?'Choose '+plural(gap,'more meal'):gap<0?'Remove '+plural(-gap,'meal')
-    :dishes.filter(function(d){return count[d.id]}).map(function(d){return count[d.id]+' '+d.short}).join(', ');
-  $('meter').style.width=Math.min(100,have/n*100)+'%';
-  $('status').textContent=gap>0?'Choose '+plural(gap,'more meal'):gap<0?'Remove '+plural(-gap,'meal'):n+' of '+n+' meals chosen';
-  $('status').classList.toggle('todo',gap!==0);
-  // The buy box.
-  $('sum-what').textContent=n+' meals';
-  $('again').hidden=!(last&&last.n===n&&dishes.every(function(d){return (last.count[d.id]||0)===count[d.id]}));
-  $('one-price').textContent=money(one);$('one-each').textContent=perMeal(one,n);
-  $('sub-price').textContent=money(sub);$('sub-each').textContent='10% off, '+perMeal(sub,n);
+  // One-time or subscribe, the delivery day, then the button, here and in the bar.
+  $('one-price').textContent=money(one);$('sub-price').textContent=money(sub);
   $('one').classList.toggle('is-on',!w);$('repeat').classList.toggle('is-on',!!w);
   $('more').hidden=!w;
-  [2,4].forEach(function(x){$('weeks-'+x).parentNode.classList.toggle('is-on',$('weeks-'+x).checked)});
-  if(w)$('then').textContent='Second box '+say(plus(arrive,w*7))+'. Cancel any time.';
-  $('day-label').textContent=w?'First box':'Arrives';
+  $('day-label').textContent=w?'First delivery':'Free delivery';
   if(gap||!ok){
     buy.removeAttribute('href');buy.setAttribute('aria-disabled','true');
-    buy.textContent=gap>0?'Choose '+plural(gap,'more meal'):gap<0?'Remove '+plural(-gap,'meal'):'Not available right now';
+    buy.textContent=todo||'Not available right now';
+    $('bar-buy').href='#order';$('bar-buy').textContent='Finish box';
   }else{
     buy.removeAttribute('aria-disabled');
-    buy.href=link+'?client_reference_id='+reference(n);
-    buy.textContent=w?'Subscribe for '+money(total):'Order '+n+' meals for '+money(total);
+    buy.href=$('bar-buy').href=link+'?client_reference_id='+reference(n);
+    buy.textContent=w?'Subscribe now':'Buy now';$('bar-buy').textContent=w?'Subscribe':'Buy now';
   }
   $('bar-what').textContent=n+' meals, '+money(total);
-  $('bar-when').textContent=(w?'First box ':'Arrives ')+say(arrive,2);
+  $('bar-when').textContent=(w?'First delivery ':'Free delivery ')+say(arrive,2);
 }
 sizes.forEach(function(x){x.addEventListener('change',function(){scale(+x.value);draw()})});
 dishes.forEach(function(d){
   d.less.addEventListener('click',function(){if(count[d.id]>0){count[d.id]--;draw()}});
-  d.more.addEventListener('click',function(){if(chosen()<+picked().value){count[d.id]++;draw()}});
+  d.more.addEventListener('click',function(){
+    if(chosen()<+picked().value){count[d.id]++;draw()}
+    else{$('status').textContent='Your box is full. Remove one first.';$('status').classList.add('todo')}
+  });
 });
 $('evenmix').addEventListener('click',function(){even(+picked().value);draw()});
-[].forEach.call(document.querySelectorAll('input[name="plan"],input[name="weeks"]'),function(x){x.addEventListener('change',draw)});
+[$('plan-one'),$('plan-sub'),$('weeks')].forEach(function(x){x.addEventListener('change',draw)});
 $('day').addEventListener('change',function(){arrive=this.value;draw()});
 window.addEventListener('pageshow',draw);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)draw()});
@@ -531,13 +498,18 @@ function fits(o,age){
     &&dishes.reduce(function(a,d){var v=o.count[d.id]||0;return a+(v===+v&&v>=0?v:NaN)},0)===o.n);
 }
 // On the way to Stripe the box is kept, so it's still there if the customer comes back without paying.
-$('buy').addEventListener('click',function(e){
+function go(e){
+  if($('buy').hasAttribute('aria-disabled')){
+    // A box that isn't full yet: open the meals instead.
+    if(chosen()!==+picked().value){e.preventDefault();$('own').open=true;$('own').scrollIntoView({block:'center'})}
+    return;
+  }
   var was=arrive;calendar();
-  if(arrive!==was)draw();
-  if(arrive!==was||this.hasAttribute('aria-disabled')){e.preventDefault();return}
+  if(arrive!==was){draw();e.preventDefault();return}
   var r=picked(),w=every();
   save(KEEP,{n:+r.value,total:+r.getAttribute(w?'data-sub':'data-total'),every:w,day:arrive,count:count,at:Date.now()});
-});
+}
+$('buy').addEventListener('click',go);$('bar-buy').addEventListener('click',go);
 // Back from Stripe after paying: ?order=<checkout id>. Show the order, then tidy the address so a reload shows the shop.
 var paid=/[?&]order=cs_(live|test)_\w+/.test(location.search),kept=read(KEEP);
 if(paid){
@@ -547,7 +519,7 @@ if(paid){
       $('done-when').textContent=(kept.every?'Your first box arrives ':'Arrives ')+say(kept.day)+'.';
       $('done-when').hidden=false;
       if(kept.every){
-        $('done-then').textContent='Your next box arrives '+say(plus(kept.day,kept.every*7))+'. We\'ll take payment for it on '+say(plus(today(),kept.every*7))+'.';
+        $('done-then').textContent='Your next box arrives '+say(plus(kept.day,kept.every*7))+'. We’ll take payment for it on '+say(plus(today(),kept.every*7))+'.';
         $('done-next').hidden=false;
       }
     }
@@ -569,23 +541,20 @@ if(paid){
 var last=read(LAST);
 if(!fits(last,365))last=null;
 if(!fits(kept,14))kept=null;
-if(last){$('start').textContent='Order again';$('start').href='#sum'}
-if('IntersectionObserver' in window){
-  var bar=$('bar'),on={start:true,order:false};
-  var watch=new IntersectionObserver(function(es){
-    es.forEach(function(e){on[e.target.id]=e.isIntersecting||(e.target.id==='start'&&e.boundingClientRect.top>0)});
-    var show=!on.start&&!on.order;
-    bar.classList.toggle('show',show);bar.inert=!show;
-  });
-  watch.observe($('start'));watch.observe($('order'));
+// The bar shows once the button has scrolled off the top of the screen.
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){
+  var on=!es[es.length-1].isIntersecting;$('bar').classList.toggle('show',on);$('bar').inert=!on;
+},{rootMargin:'0px 0px 99999px 0px'}).observe($('buy'));
+// Photos: swipe on a phone, or pick one below.
+var slides=$('slides'),thumbs=[].slice.call(document.querySelectorAll('#thumbs button'));
+function shown(){
+  var at=Math.round(slides.scrollLeft/(slides.clientWidth||1));
+  thumbs.forEach(function(t,i){if(i===at)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')});
 }
-// The plate's turn is CSS where the browser can tie it to scrolling. This covers the ones that can't.
-if(!(window.CSS&&CSS.supports('animation-timeline:scroll()'))&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  var due=0;
-  window.addEventListener('scroll',function(){
-    if(!due)due=requestAnimationFrame(function(){due=0;$('plate').style.transform='rotate('+(-18+56*Math.min(1,Math.max(0,scrollY/innerHeight/1.1)))+'deg)'});
-  },{passive:true});
-}
+slides.addEventListener('scroll',shown,{passive:true});
+thumbs.forEach(function(t,i){t.addEventListener('click',function(){
+  slides.scrollTo({left:i*slides.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+})});
 // In a Claude preview, a visitor's box survives a page update. On mkfood.co.uk this does nothing.
 var hot=window.claude&&window.claude.hot;
 // Start with, in order: the box in a preview, the one taken to the checkout but not paid for, the last one paid for, or an even mix of 24.
@@ -594,7 +563,7 @@ function start(d){
   if(from.n&&$('size-'+from.n))$('size-'+from.n).checked=true;
   even(+picked().value);
   if(from.count)dishes.forEach(function(x){var v=from.count[x.id]||0;if(v===+v&&v>=0&&v<=48)count[x.id]=v});
-  if(from.every){$('plan-sub').checked=true;$('weeks-'+(from.every===2?2:4)).checked=true}
+  if(from.every){$('plan-sub').checked=true;$('weeks').value=from.every===2?'2':'4'}
   if(from.day)arrive=from.day;
   if(chosen()!==+picked().value)$('own').open=true;
   draw();
