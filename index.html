@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MK Food | High-protein frozen meals, delivered in Milton Keynes</title>
-<meta name="description" content="Frozen meals with at least 38g of protein each. 6, 12, 24 or 48 meals from £4.27 a meal, delivered free in Milton Keynes. Subscribe and save 10%.">
+<meta name="description" content="Frozen meals with at least 38g of protein each, from £4.27 a meal. Free delivery in Milton Keynes. 25% off your first order.">
 <link rel="canonical" href="https://mkfood.co.uk/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mkfood.co.uk/">
 <meta property="og:title" content="MK Food: high protein, low cost meals">
-<meta property="og:description" content="Frozen meals with at least 38g of protein each, from £4.27 a meal. Free delivery in Milton Keynes.">
+<meta property="og:description" content="Frozen meals with at least 38g of protein each, from £4.27 a meal. Free delivery in Milton Keynes. 25% off your first order.">
 <meta property="og:image" content="https://mkfood.co.uk/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -408,7 +408,8 @@ var REF=(/[?&]utm_source=([\w-]{1,40})/.exec(location.search)||[])[1]||'';
 var KEEP='mkfood-order',LAST='mkfood-last',count={},arrive='';
 
 // FIRST-ORDER OFFER. OFFER is the percentage off and CODE the promotion code in Stripe that takes it off: change both together.
-// It shows until an order has been paid for on this device. To end it, set OFFER to 0 and take the bar off the top of the page.
+// It shows until an order has been paid for on this device. To end it, set OFFER to 0, and take the offer off the top of the page,
+// the prices in the page itself, the two descriptions in the head and the terms.
 var OFFER=25,CODE='FIRST25',offer=OFFER;
 
 // DELIVERY DAYS. The soonest is LEAD days after today, and customers can pick from the next DAYS delivery days.
