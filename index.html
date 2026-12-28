@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MK Food | High-protein frozen meals, delivered in Milton Keynes</title>
-<meta name="description" content="Frozen meals with at least 38g of protein each, from £4.27 a meal. Free delivery in Milton Keynes. 25% off your first order.">
+<title>MK Food | High-protein meals, delivered in Milton Keynes</title>
+<meta name="description" content="Warm, chilled or frozen meals with at least 38g of protein each, from £4.27 a meal. Free delivery in Milton Keynes. 25% off your first order.">
 <link rel="canonical" href="https://mkfood.co.uk/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mkfood.co.uk/">
 <meta property="og:title" content="MK Food: high protein, low cost meals">
-<meta property="og:description" content="Frozen meals with at least 38g of protein each, from £4.27 a meal. Free delivery in Milton Keynes. 25% off your first order.">
+<meta property="og:description" content="Warm, chilled or frozen meals with at least 38g of protein each, from £4.27 a meal. Free delivery in Milton Keynes. 25% off your first order.">
 <meta property="og:image" content="https://mkfood.co.uk/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EEF4F8">
 <!-- Lets Google show the price range in its results. Keep it in step with the box prices. -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"MK Food high-protein frozen meals","description":"Boxes of 6, 12, 24 or 48 frozen meals with at least 38g of protein each, delivered free in Milton Keynes.","image":["https://mkfood.co.uk/img/box.jpg","https://mkfood.co.uk/share.jpg"],"url":"https://mkfood.co.uk/","brand":{"@type":"Brand","name":"MK Food"},"offers":{"@type":"AggregateOffer","priceCurrency":"GBP","lowPrice":"39.00","highPrice":"205.00","offerCount":4,"availability":"https://schema.org/InStock","areaServed":"Milton Keynes"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"MK Food high-protein meals","description":"Boxes of 6, 12, 24 or 48 meals with at least 38g of protein each, delivered free in Milton Keynes, warm, chilled or frozen.","image":["https://mkfood.co.uk/img/box.jpg","https://mkfood.co.uk/share.jpg"],"url":"https://mkfood.co.uk/","brand":{"@type":"Brand","name":"MK Food"},"offers":{"@type":"AggregateOffer","priceCurrency":"GBP","lowPrice":"39.00","highPrice":"205.00","offerCount":4,"availability":"https://schema.org/InStock","areaServed":"Milton Keynes"}}</script>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -88,16 +88,22 @@ h3{font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:-.03em}
 /* Every box size is a button with its price and its price per meal. */
 .sizes{margin-top:18px}
 .sizegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.size{position:relative;display:flex;flex-direction:column;align-items:center;padding:15px 2px 13px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);text-align:center;font-variant-numeric:tabular-nums;transition:box-shadow .15s}
-.size:hover{box-shadow:inset 0 0 0 1px var(--soft)}
-.size.is-on{box-shadow:inset 0 0 0 2.5px var(--ink)}
-.size input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.size:has(:focus-visible),.row:has(select:focus-visible){outline:3px solid var(--hot);outline-offset:3px}
+.size,.temp{position:relative;display:flex;flex-direction:column;align-items:center;padding:15px 2px 13px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);text-align:center;font-variant-numeric:tabular-nums;transition:box-shadow .15s}
+.size:hover,.temp:hover{box-shadow:inset 0 0 0 1px var(--soft)}
+.size.is-on,.temp.is-on{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.size input,.temp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.size:has(:focus-visible),.temp:has(:focus-visible),.row:has(select:focus-visible){outline:3px solid var(--hot);outline-offset:3px}
 .size b{font-size:1.5rem;font-weight:600;line-height:1;letter-spacing:-.04em}
 .size i{margin-top:3px;color:var(--soft);font-size:.8125rem;font-style:normal;line-height:1.3}
 .size span{margin-top:9px;font-weight:600;line-height:1.2;letter-spacing:-.02em}
 .size s,.price s{color:var(--soft);font-size:.8125rem;line-height:1.3}
-.size small{margin-top:3px;color:var(--soft);font-size:.75rem;line-height:1.3;white-space:nowrap}
+.size small,.temp small{margin-top:3px;color:var(--soft);font-size:.75rem;line-height:1.3;white-space:nowrap}
+
+/* Warm, chilled or frozen: how the order arrives. */
+.temps{margin-top:10px}
+.tempgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.temp{padding-block:11px 10px}
+.temp b{font-weight:600;line-height:1.3;letter-spacing:-.02em}
 
 /* One line for each choice: what it is, what's picked, and an arrow. */
 .row{position:relative;display:flex;align-items:center;min-height:56px;margin-top:10px;padding-left:18px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
@@ -107,6 +113,7 @@ h3{font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:-.03em}
 .row select option{background:#fff;color:#0E2A47;font-weight:400}
 .row::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s,margin .2s;pointer-events:none}
 .row:hover{box-shadow:inset 0 0 0 1px var(--soft)}
+.row[hidden]{display:none}
 
 .own{margin-top:10px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
 .own:hover{box-shadow:inset 0 0 0 1px var(--soft)}
@@ -254,9 +261,9 @@ footer p a.i:first-of-type{margin-left:12px}
 @media (max-width:389px){
   .wrap{padding-inline:16px}
   .gallery{margin-inline:-16px}
-  .sizegrid{gap:6px}
+  .sizegrid,.tempgrid{gap:6px}
   .size span{font-size:.9375rem}
-  .size small{font-size:.6875rem;letter-spacing:-.02em}
+  .size small,.temp small{font-size:.6875rem;letter-spacing:-.02em}
   .row,.picks{padding-left:14px}
   .plan>label{gap:0 10px;padding-inline:14px}
   .bar{padding-left:16px}
@@ -293,10 +300,12 @@ footer p a.i:first-of-type{margin-left:12px}
      Each box: value = meals, data-total = one-time price in pounds with delivery included, data-link = its checkout.
      data-sub = the subscribe price (10% less), data-sub-2 and data-sub-4 = the checkouts for every 2 and every 4 weeks.
      The checkouts are Payment Links in the MK Food Stripe account. They collect the delivery address, phone and notes.
-     The chosen meals and delivery day go with the payment as the checkout's client_reference_id, for example
-     24meals-Chilli4-Bolognese4-Tikka4-ChowMein4-Mushroom4-PastaBake4-Day20270105. After paying, Stripe sends the customer
+     The chosen meals, delivery day and temperature go with the payment as the checkout's client_reference_id, for example
+     24meals-Chilli4-Bolognese4-Tikka4-ChowMein4-Mushroom4-PastaBake4-Day20270105-Warm-6to7pm. It ends in Warm and the hour,
+     Chilled or Frozen. The private MK Food orders page reads it, so change both together. After paying, Stripe sends the customer
      back to /?order=<checkout id>, which shows their order. Subscribers manage their deliveries at /manage.
-     Prices here are plain HTML: keep them in step with Stripe. Delivery days are set at the top of the script (LEAD, CLOSED, NODAY). -->
+     Prices here are plain HTML: keep them in step with Stripe. Delivery days are set at the top of the script (LEAD, CLOSED, NODAY).
+     The hours for warm orders are the options of the Time menu. -->
 <section class="shop" id="order" aria-labelledby="name">
   <div class="wrap">
     <div class="gallery">
@@ -321,10 +330,10 @@ footer p a.i:first-of-type{margin-left:12px}
       <h1 id="name"><span>High protein,</span> <span>low cost meals</span></h1>
       <ul class="points">
         <li>38g+ protein in every meal</li>
-        <li>Microwave from frozen</li>
+        <li>Warm, chilled or frozen</li>
         <li>Free delivery in Milton Keynes</li>
       </ul>
-      <noscript><p class="sizes"><b>24 meals, £86.25 on your first order</b></p></noscript>
+      <noscript><p class="sizes"><b>24 frozen meals, £86.25 on your first order</b></p></noscript>
       <fieldset class="sizes">
         <legend class="vh">How many meals?</legend>
         <div class="sizegrid">
@@ -332,6 +341,14 @@ footer p a.i:first-of-type{margin-left:12px}
         <label class="size"><input id="size-12" type="radio" name="size" value="12" data-total="69" data-link="https://buy.stripe.com/8x214nbZSe9W2MZ1ov48004" data-sub="62.10" data-sub-2="https://buy.stripe.com/28EaEXd3W0j673f3wD4800b" data-sub-4="https://buy.stripe.com/4gM5kD8NG4zm3R33wD4800c" autocomplete="off" aria-label="12 meals, £51.75, £4.31 each"><b>12</b><i>meals</i><span>£51.75</span><s aria-hidden="true">£69</s><small>£4.31 each</small></label>
         <label class="size is-on"><input id="size-24" type="radio" name="size" value="24" data-total="115" data-link="https://buy.stripe.com/fZu6oH5Bu3vi1IV2sz48006" data-sub="103.50" data-sub-2="https://buy.stripe.com/5kQcN5aVO7LyevHgjp4800d" data-sub-4="https://buy.stripe.com/cNibJ1e80c1O2MZ3wD4800e" autocomplete="off" checked aria-label="24 meals, £86.25, £3.59 each"><b>24</b><i>meals</i><span>£86.25</span><s aria-hidden="true">£115</s><small>£3.59 each</small></label>
         <label class="size"><input id="size-48" type="radio" name="size" value="48" data-total="205" data-link="https://buy.stripe.com/4gM8wP0ha9TG1IV9V148008" data-sub="184.50" data-sub-2="https://buy.stripe.com/aFaaEX4xq5Dq2MZ9V14800f" data-sub-4="https://buy.stripe.com/5kQeVd2pi9TG87j1ov4800g" autocomplete="off" aria-label="48 meals, £153.75, £3.20 each"><b>48</b><i>meals</i><span>£153.75</span><s aria-hidden="true">£205</s><small>£3.20 each</small></label>
+        </div>
+      </fieldset>
+      <fieldset class="temps">
+        <legend class="vh">How should they arrive?</legend>
+        <div class="tempgrid">
+        <label class="temp"><input type="radio" name="temp" value="Warm" autocomplete="off" aria-label="Warm, ready to eat"><b>Warm</b><small>Ready to eat</small></label>
+        <label class="temp"><input type="radio" name="temp" value="Chilled" autocomplete="off" aria-label="Chilled, eat within a day"><b>Chilled</b><small>Eat within a day</small></label>
+        <label class="temp is-on"><input type="radio" name="temp" value="Frozen" autocomplete="off" checked aria-label="Frozen, keep for later"><b>Frozen</b><small>Keep for later</small></label>
         </div>
       </fieldset>
       <details class="own" id="own">
@@ -362,7 +379,8 @@ footer p a.i:first-of-type{margin-left:12px}
         </div>
       </fieldset>
       <label class="row" id="when"><span id="day-label">Free delivery</span><select id="day" autocomplete="off"></select></label>
-      <a class="btn" id="buy" href="https://buy.stripe.com/fZu6oH5Bu3vi1IV2sz48006?client_reference_id=24meals-Chilli4-Bolognese4-Tikka4-ChowMein4-Mushroom4-PastaBake4&amp;prefilled_promo_code=FIRST25">Buy now</a>
+      <label class="row" id="at" hidden><span>Time</span><select id="time" autocomplete="off"><option>12 to 1pm</option><option selected>6 to 7pm</option></select></label>
+      <a class="btn" id="buy" href="https://buy.stripe.com/fZu6oH5Bu3vi1IV2sz48006?client_reference_id=24meals-Chilli4-Bolognese4-Tikka4-ChowMein4-Mushroom4-PastaBake4-Frozen&amp;prefilled_promo_code=FIRST25">Buy now</a>
     </div>
   </div>
 </section>
@@ -383,10 +401,10 @@ footer p a.i:first-of-type{margin-left:12px}
 <section class="faq wrap" id="faq" aria-labelledby="faq-h">
   <h2 id="faq-h">Help</h2>
   <div>
-    <details><summary>When will my order arrive?</summary><p>On the day you choose, anywhere in Milton Keynes.</p></details>
+    <details><summary>When will my order arrive?</summary><p>On the day you choose, anywhere in Milton Keynes. For warm meals, you pick the hour too.</p></details>
     <details><summary>How does Subscribe &amp; save work?</summary><p>The same box comes every 2 or 4 weeks for 10% less. You pay for each box before it arrives. Pause, cancel, or change your card or address in <a href="/manage">Manage subscription</a>.</p></details>
-    <details><summary>How do I cook them?</summary><p>Microwave from frozen, stirring halfway, until they’re steaming hot all the way through. Times are on the label.</p></details>
-    <details><summary>How long do they keep?</summary><p>Keep them in the freezer. The best-before date is on the label.</p></details>
+    <details><summary>How do I cook them?</summary><p>Microwave them straight from the fridge or freezer, stirring halfway, until they’re steaming hot all the way through. Times are on the label. Warm meals are ready to eat.</p></details>
+    <details><summary>How long do they keep?</summary><p>Frozen meals keep in the freezer until the best-before date on the label. Chilled meals keep for a day in the fridge. Eat warm meals straight away.</p></details>
     <details><summary>What about allergens?</summary><p>They’re in bold in each dish’s <a href="#meals">ingredients</a>. We cook all six in one kitchen, so any meal may contain traces of celery, egg, milk, mustard, soya or wheat. They’re not suitable if you have coeliac disease. If you have a serious allergy, email <a href="mailto:hello@mkfood.co.uk">hello@mkfood.co.uk</a> before you order.</p></details>
     <details><summary>What if something’s wrong with my order?</summary><p>Email <a href="mailto:hello@mkfood.co.uk">hello@mkfood.co.uk</a> and we’ll replace it or refund you.</p></details>
   </div>
@@ -403,7 +421,7 @@ footer p a.i:first-of-type{margin-left:12px}
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
-var sizes=[].slice.call(document.querySelectorAll('input[name="size"]'));
+var sizes=[].slice.call(document.querySelectorAll('input[name="size"]')),temps=[].slice.call(document.querySelectorAll('input[name="temp"]'));
 var dishes=[].slice.call(document.querySelectorAll('#picks li')).map(function(li){
   return {id:li.getAttribute('data-dish'),code:li.getAttribute('data-code'),name:li.querySelector('b').textContent,
     out:li.querySelector('output'),less:li.querySelector('.less'),more:li.querySelector('.add')};
@@ -460,6 +478,9 @@ function money(x){return '£'+(x%1?x.toFixed(2):x)}
 function now(x){var p=Math.round(x*100);return (p-Math.round(p*offer/100))/100}
 // Weeks between boxes: 2 or 4 for a subscription, 0 for a one-time purchase.
 function every(){return $('plan-sub').checked?+$('weeks').value:0}
+// Warm, Chilled or Frozen, and the hour a warm order arrives: nothing for the other two.
+function temp(){return temps.filter(function(x){return x.checked})[0].value}
+function hour(){return temp()==='Warm'?$('time').value:''}
 // An even mix: n meals shared as equally as possible across the six dishes.
 function even(n){var k=dishes.length;dishes.forEach(function(d,i){count[d.id]=Math.floor(n/k)+(i<n%k?1:0)})}
 function isEven(n){var k=dishes.length;return dishes.every(function(d,i){return count[d.id]===Math.floor(n/k)+(i<n%k?1:0)})}
@@ -471,10 +492,10 @@ function scale(n){
   parts.slice().sort(function(a,b){return b.r-a.r||a.i-b.i}).slice(0,left).forEach(function(p){p.v++});
   parts.forEach(function(p){count[p.d.id]=p.v});
 }
-// What Stripe keeps with the payment, for example 24meals-Chilli4-Bolognese4-Tikka4-ChowMein4-Mushroom4-PastaBake4-Day20270105.
+// What Stripe keeps with the payment, for example 24meals-Chilli4-Bolognese4-Tikka4-ChowMein4-Mushroom4-PastaBake4-Day20270105-Warm-6to7pm.
 function reference(n){
   return [n+'meals'].concat(dishes.filter(function(d){return count[d.id]}).map(function(d){return d.code+count[d.id]}),
-    'Day'+arrive.replace(/-/g,''),REF?['ref',REF]:[]).join('-');
+    'Day'+arrive.replace(/-/g,''),temp(),hour()?hour().replace(/ /g,''):[],REF?['ref',REF]:[]).join('-');
 }
 function draw(){
   calendar();
@@ -487,6 +508,7 @@ function draw(){
     tile.querySelector('span').textContent=money(pay);tile.querySelector('s').textContent=money(full);tile.querySelector('small').textContent=each;
     x.setAttribute('aria-label',x.value+' meals, '+money(pay)+', '+each);
   });
+  temps.forEach(function(x){x.parentNode.classList.toggle('is-on',x.checked)});
   dishes.forEach(function(d){
     d.out.value=d.out.textContent=count[d.id];
     d.less.setAttribute('aria-disabled',String(!count[d.id]));
@@ -505,6 +527,7 @@ function draw(){
   $('one').classList.toggle('is-on',!w);$('repeat').classList.toggle('is-on',!!w);
   $('more').hidden=!w;
   $('day-label').textContent=w?'First delivery':'Free delivery';
+  $('at').hidden=!hour();
   if(gap||!ok){
     buy.removeAttribute('href');buy.setAttribute('aria-disabled','true');
     buy.textContent=todo||'Not available right now';
@@ -526,7 +549,7 @@ dishes.forEach(function(d){
   });
 });
 $('evenmix').addEventListener('click',function(){even(+picked().value);draw()});
-[$('plan-one'),$('plan-sub'),$('weeks')].forEach(function(x){x.addEventListener('change',draw)});
+temps.concat($('plan-one'),$('plan-sub'),$('weeks'),$('time')).forEach(function(x){x.addEventListener('change',draw)});
 $('day').addEventListener('change',function(){arrive=this.value;draw()});
 window.addEventListener('pageshow',draw);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)draw()});
@@ -548,7 +571,7 @@ function go(e){
   var was=arrive;calendar();
   if(arrive!==was){draw();e.preventDefault();return}
   var r=picked(),w=every(),full=+r.getAttribute(w?'data-sub':'data-total');
-  save(KEEP,{n:+r.value,total:now(full),full:full,every:w,day:arrive,count:count,at:Date.now()});
+  save(KEEP,{n:+r.value,total:now(full),full:full,every:w,day:arrive,temp:temp(),time:hour(),count:count,at:Date.now()});
 }
 $('buy').addEventListener('click',go);$('bar-buy').addEventListener('click',go);
 // Back from Stripe after paying: ?order=<checkout id>. Show the order, then tidy the address so a reload shows the shop.
@@ -557,7 +580,7 @@ if(paid){
   if(fits(kept,1)){
     $('done-what').textContent=kept.n+' meals'+(kept.every?' every '+kept.every+' weeks, ':', ')+money(kept.total)+(kept.every?' paid today.':' paid.');
     if(kept.day){
-      $('done-when').textContent=(kept.every?'Your first box arrives ':'Arrives ')+say(kept.day)+'.';
+      $('done-when').textContent=(kept.every?'Your first box arrives ':'Arrives ')+(kept.temp?kept.temp.toLowerCase()+' on ':'')+say(kept.day)+(kept.time?', '+kept.time:'')+'.';
       $('done-when').hidden=false;
       if(kept.every){
         $('done-then').textContent='Your next box arrives '+say(plus(kept.day,kept.every*7))+'. We’ll take '+money(kept.full||kept.total)+' for it on '+say(plus(today(),kept.every*7))+'.';
@@ -603,16 +626,18 @@ thumbs.forEach(function(t,i){t.addEventListener('click',function(){
 var hot=window.claude&&window.claude.hot;
 // Start with, in order: the box in a preview, the one taken to the checkout but not paid for, the last one paid for, or an even mix of 24.
 function start(d){
-  var from=d&&d.n?d:kept||(last?{n:last.n,count:last.count}:{});
+  var from=d&&d.n?d:kept||(last?{n:last.n,count:last.count,temp:last.temp,time:last.time}:{});
   if(from.n&&$('size-'+from.n))$('size-'+from.n).checked=true;
   even(+picked().value);
   if(from.count)dishes.forEach(function(x){var v=from.count[x.id]||0;if(v===+v&&v>=0&&v<=48)count[x.id]=v});
   if(from.every){$('plan-sub').checked=true;$('weeks').value=from.every===2?'2':'4'}
+  temps.forEach(function(x){if(x.value===from.temp)x.checked=true});
+  [].forEach.call($('time').options,function(x){if(x.value===from.time)x.selected=true});
   if(from.day)arrive=from.day;
   if(chosen()!==+picked().value)$('own').open=true;
   draw();
 }
-if(hot&&hot.snapshot)hot.snapshot(function(){return {n:+picked().value,count:count,every:every(),day:arrive}});
+if(hot&&hot.snapshot)hot.snapshot(function(){return {n:+picked().value,count:count,every:every(),day:arrive,temp:temp(),time:hour()}});
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
 })();
 </script>
