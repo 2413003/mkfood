@@ -332,7 +332,9 @@ footer p a.i:first-of-type{margin-left:12px}
      with nothing chosen beforehand, and ends on the whole order to check before the checkout.
      An order is any number of meals. The price, the limits for today and tomorrow, the delivery days and the checkouts are all at
      the top of the script. Each number of meals has its own checkout, a Payment Link in the MK Food Stripe account, because a
-     Payment Link can't be told a quantity. They collect the delivery address, phone and notes.
+     Payment Link can't be told a quantity. They collect the delivery address and phone, and nothing else: any extra box on
+     them, even an optional one, makes Stripe take the Apple Pay, Google Pay and Link buttons off the top of the page, and those
+     are what let people order again without typing their details.
      The chosen meals, delivery day and temperature go with the payment as the checkout's client_reference_id, for example
      7meals-Chilli2-Bolognese3-Tikka2-Day20270105-Warm-6to7pm. It ends in Warm and the hour, Chilled or Frozen. The private
      MK Food orders page reads it, so change both together. After paying, Stripe sends the customer back to /?order=<checkout id>,
