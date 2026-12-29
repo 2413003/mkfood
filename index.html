@@ -169,6 +169,7 @@ h3{font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:-.03em}
 .sum b{font-weight:600;letter-spacing:-.015em;text-align:right}
 .sum i{font-style:normal}
 .sum small{display:block;color:var(--soft);font-size:.875rem;font-weight:400;text-wrap:balance}
+#then{text-wrap:balance}
 .total{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-inline:20px}
 .total b{font-weight:600;letter-spacing:-.02em}
 .total small{display:block;color:var(--soft);font-size:.9375rem}
@@ -722,7 +723,7 @@ function draw(){
   // Your order.
   var w=weeks(),usual=cost(n),link=(w?EVERY[w][n-REPEAT[0]]:ONCE[n-1])||'',buy=$('buy');
   full=price(w);pay=now(full);
-  $('s-n').textContent=plural(n,'meal');$('s-meals').textContent=chosen().map(function(d){return S.count[d.id]+'\u00a0'+d.short}).join(', ');
+  $('s-n').textContent=plural(n,'meal');$('s-meals').textContent=chosen().map(function(d){return (S.count[d.id]+' '+d.short).replace(/ /g,'\u00a0')}).join(', ');
   $('s-temp').textContent=S.temp;
   $('s-day').textContent=near(S.day)?cap(near(S.day))+', '+plain(S.day):say(S.day,1);$('s-day-label').textContent=w?'First day':'Day';
   $('s-time').textContent=S.time;$('s-time-row').hidden=S.temp!=='Warm';
