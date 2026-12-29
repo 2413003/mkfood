@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MK Food | High-protein meals, delivered in Milton Keynes</title>
-<meta name="description" content="Warm, chilled or frozen meals with 38g+ of protein, £6.50 each or less. Up to 10 today or 100 tomorrow, delivered free in Milton Keynes. 25% off your first order.">
+<meta name="description" content="Warm, chilled or frozen meals with 38g+ of protein, £4 each. Up to 10 today or 100 tomorrow, delivered free in Milton Keynes.">
 <link rel="canonical" href="https://mkfood.co.uk/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mkfood.co.uk/">
 <meta property="og:title" content="MK Food: high protein, low cost meals">
-<meta property="og:description" content="Warm, chilled or frozen meals with 38g+ of protein, £6.50 each or less. Up to 10 today or 100 tomorrow, delivered free in Milton Keynes. 25% off your first order.">
+<meta property="og:description" content="Warm, chilled or frozen meals with 38g+ of protein, £4 each. Up to 10 today or 100 tomorrow, delivered free in Milton Keynes.">
 <meta property="og:image" content="https://mkfood.co.uk/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EEF4F8">
-<!-- Lets Google show the price range in its results: one meal to a hundred. Keep it in step with the prices in the script. -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"MK Food high-protein meals","description":"Any number of meals from 1 to 100, each with at least 38g of protein, delivered free in Milton Keynes, warm, chilled or frozen.","image":["https://mkfood.co.uk/img/box.jpg","https://mkfood.co.uk/share.jpg"],"url":"https://mkfood.co.uk/","brand":{"@type":"Brand","name":"MK Food"},"offers":{"@type":"AggregateOffer","priceCurrency":"GBP","lowPrice":"6.50","highPrice":"399.00","offerCount":100,"availability":"https://schema.org/InStock","areaServed":"Milton Keynes"}}</script>
+<!-- Lets Google show the price of a meal in its results. Keep it in step with the price in the script. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"MK Food high-protein meals","description":"Any number of meals from 1 to 100, each with at least 38g of protein, delivered free in Milton Keynes, warm, chilled or frozen.","image":["https://mkfood.co.uk/img/box.jpg","https://mkfood.co.uk/share.jpg"],"url":"https://mkfood.co.uk/","brand":{"@type":"Brand","name":"MK Food"},"offers":{"@type":"Offer","priceCurrency":"GBP","price":"4.00","url":"https://mkfood.co.uk/","availability":"https://schema.org/InStock","areaServed":"Milton Keynes"}}</script>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -53,13 +53,6 @@ h3{font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:-.03em}
 .btn:focus-visible{border-radius:999px}
 .btn.s{padding:9px 20px;font-size:.9375rem}
 
-/* The first-order offer. Someone who has already ordered on this device gets class "full" on <html>, and full prices. */
-.offer{padding:calc(9px + env(safe-area-inset-top,0px)) 16px 9px;background:var(--ink);color:#fff;font-size:.875rem;line-height:1.45;text-align:center}
-.offer b{font-weight:600}
-.offer a{margin-left:8px;text-underline-offset:3px}
-.offer :focus-visible{outline-color:#fff}
-.full .offer,.ordered .offer,.full .from s{display:none}
-
 .nav{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top,0px);background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px)}
 .nav .wrap{position:relative;display:flex;align-items:center;gap:32px;height:56px}
 .logo{display:flex;margin-right:auto;padding:6px 0}
@@ -83,7 +76,6 @@ h3{font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:-.03em}
 
 /* What it is, what it costs and one button. */
 .from{margin-top:14px;font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:-.03em}
-.from s{margin-left:4px;color:var(--soft);font-size:1rem;font-weight:400;letter-spacing:-.01em}
 .points{display:grid;gap:4px;margin-top:14px;color:var(--soft);line-height:1.45}
 .points li{display:flex;gap:13px}
 .points li::before{content:"";flex:none;width:6px;height:11px;margin:5px 0 0 4px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
@@ -96,7 +88,7 @@ h3{font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:-.03em}
 /* Ordering: one question on the screen at a time, with nothing chosen for the customer. The rest of the page steps aside. */
 .flow,.back,.progress{display:none}
 .choosing .flow{display:block}
-.choosing .buy,.choosing .offer,.choosing .meals,.choosing .faq,.choosing .bar,.choosing .thumbs,.choosing .nav nav,.choosing .nav .btn{display:none}
+.choosing .buy,.choosing .meals,.choosing .faq,.choosing .bar,.choosing .thumbs,.choosing .nav nav,.choosing .nav .btn{display:none}
 .choosing .back{display:grid;place-items:center;width:44px;height:44px;margin:0 -16px 0 -14px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
 .back svg{width:22px;height:22px}
 .back:focus-visible{border-radius:50%}
@@ -114,8 +106,7 @@ h3{font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:-.03em}
 .opt[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--ink)}
 .opt:focus-visible{border-radius:18px}
 .opt[aria-disabled=true]{color:var(--soft);cursor:default}
-.opt b,.opt strong{display:block;font-size:1.1875rem;font-weight:600;line-height:1.3;letter-spacing:-.03em}
-.opt strong{flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.opt b{display:block;font-size:1.1875rem;font-weight:600;line-height:1.3;letter-spacing:-.03em}
 .opt small{display:block;text-wrap:balance;margin-top:2px;color:var(--soft);font-size:.9375rem;font-weight:400;line-height:1.35;letter-spacing:-.01em}
 .opt.more{justify-content:center;min-height:52px;box-shadow:none}
 .opt.more b{font-size:1rem;text-decoration:underline;text-decoration-color:#9DAFBE;text-underline-offset:5px}
@@ -155,7 +146,6 @@ h3{font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:-.03em}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 .basket p{line-height:1.3}
 .basket strong{font-size:1.375rem;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.basket s{margin-left:4px;color:var(--soft)}
 .basket small{display:block;color:var(--soft);font-size:.875rem}
 .basket .btn{flex:none;width:auto;padding:18px 30px}
 
@@ -174,8 +164,7 @@ h3{font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:-.03em}
 .total b{font-weight:600;letter-spacing:-.02em}
 .total small{display:block;color:var(--soft);font-size:.9375rem}
 .total p+p{text-align:right;white-space:nowrap}
-.total s{color:var(--soft)}
-.total strong{margin-left:4px;font-size:1.5rem;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.total strong{font-size:1.5rem;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .then{margin-top:4px;padding-inline:20px;color:var(--soft);font-size:.9375rem;line-height:1.4}
 .total~.btn{margin-top:14px}
 
@@ -304,7 +293,7 @@ footer p a.i:first-of-type{margin-left:12px}
   .opt,.sum button,.total,.then{padding-left:16px}
   .opt,.total,.then{padding-right:16px}
   .opt{gap:12px}
-  .opt b,.opt strong{font-size:1.0625rem}
+  .opt b{font-size:1.0625rem}
   .opt small{font-size:.875rem}
   .picks li{gap:10px}
   .picks b{font-size:.9375rem;letter-spacing:-.025em}
@@ -321,10 +310,9 @@ footer p a.i:first-of-type{margin-left:12px}
 <!-- Without JavaScript the questions can't work, so the button buys 6 frozen meals, one of each dish. -->
 <noscript><style>.thumbs{display:none!important}</style></noscript>
 <!-- Back from paying on Stripe: show the order view from the first paint, not after the shop flashes up. -->
-<script>if(/[?&]order=cs_(live|test)_\w+/.test(location.search))document.documentElement.classList.add('ordered');try{if(localStorage.getItem('mkfood-last'))document.documentElement.classList.add('full')}catch(x){}</script>
+<script>if(/[?&]order=cs_(live|test)_\w+/.test(location.search))document.documentElement.classList.add('ordered');</script>
 </head>
 <body>
-<p class="offer"><b>25% off your first order</b> <a href="/terms#offer">See terms</a></p>
 <header class="nav"><div class="wrap"><button type="button" class="back" id="back" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 11h-15M10 4.5 3.5 11l6.5 6.5"/></svg></button><a class="logo" href="#top" aria-label="MK Food home"><svg viewBox="270 150 480 730" aria-hidden="true"><path d="M286 385H436V430A50 50 0 0 1 386 480H336A50 50 0 0 1 286 430Z"/><rect x="338" y="470" width="44" height="390" rx="22"/><rect x="285" y="170" width="34" height="250" rx="17"/><rect x="343" y="170" width="34" height="250" rx="17"/><rect x="401" y="170" width="34" height="250" rx="17"/><path d="M630 170H680A50 50 0 0 1 730 220V490A50 50 0 0 1 700 536V540H630Z"/><rect x="660" y="520" width="40" height="340" rx="20"/></svg></a><nav aria-label="Main"><a href="#meals">Meals</a><a href="#faq">Help</a></nav><a class="btn s" id="top-start" href="#order">Order</a></div><div class="progress" id="progress" role="progressbar" aria-label="Your order" aria-valuemin="0" aria-valuemax="100"><i></i></div></header>
 
 <main id="top">
@@ -342,7 +330,7 @@ footer p a.i:first-of-type{margin-left:12px}
 
 <!-- THE PRODUCT, then THE ORDER. The page shows what it is, the price and one button. The button opens one question at a time,
      with nothing chosen beforehand, and ends on the whole order to check before the checkout.
-     An order is any number of meals. The prices, the limits for today and tomorrow, the delivery days and the checkouts are all at
+     An order is any number of meals. The price, the limits for today and tomorrow, the delivery days and the checkouts are all at
      the top of the script. Each number of meals has its own checkout, a Payment Link in the MK Food Stripe account, because a
      Payment Link can't be told a quantity. They collect the delivery address, phone and notes.
      The chosen meals, delivery day and temperature go with the payment as the checkout's client_reference_id, for example
@@ -372,15 +360,15 @@ footer p a.i:first-of-type{margin-left:12px}
     </div>
     <div class="buy">
       <h1 id="name"><span>High protein,</span> <span>low cost meals</span></h1>
-      <p class="from"><span id="from">£4.87</span> a meal <s id="from-full">£6.50</s></p>
+      <p class="from"><span id="from">£4</span> a meal</p>
       <ul class="points">
         <li>38g+ protein in every meal</li>
         <li>Warm, chilled or frozen</li>
         <li id="soon">Up to 10 today, or 100 tomorrow</li>
         <li>Free delivery in Milton Keynes</li>
       </ul>
-      <noscript><p class="from">6 frozen meals, one of each, £29.25 on your first order</p></noscript>
-      <a class="btn" id="start" href="https://buy.stripe.com/6oU14n6Fygi4afr9V14803r?client_reference_id=6meals-Chilli1-Bolognese1-Tikka1-ChowMein1-Mushroom1-PastaBake1-Frozen&amp;prefilled_promo_code=WELCOME25">Order now</a>
+      <noscript><p class="from">6 frozen meals, one of each, £24</p></noscript>
+      <a class="btn" id="start" href="https://buy.stripe.com/7sY00j7JCd5Scnz8QX4803C?client_reference_id=6meals-Chilli1-Bolognese1-Tikka1-ChowMein1-Mushroom1-PastaBake1-Frozen">Order now</a>
       <p class="again" id="again" hidden></p>
       <button type="button" class="link" id="fresh" hidden>Start a new order</button>
     </div>
@@ -397,7 +385,7 @@ footer p a.i:first-of-type{margin-left:12px}
           <li data-dish="bake" data-code="PastaBake" data-short="pasta bake"><img src="img/s-bake.webp" width="360" height="360" loading="lazy" alt=""><b>Cheddar &amp; Bacon Pasta Bake</b><span class="step"><button type="button" class="less" aria-label="Remove one Cheddar &amp; Bacon Pasta Bake"></button><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" enterkeyhint="done" value="0" aria-label="How many Cheddar &amp; Bacon Pasta Bake"><button type="button" class="add" aria-label="Add one Cheddar &amp; Bacon Pasta Bake"></button></span></li>
         </ul>
         <p class="links"><button type="button" class="link" id="each">Add one of each</button><button type="button" class="link" id="facts">Ingredients</button></p>
-        <div class="go basket" id="basket" hidden><p role="status"><strong id="b-total"></strong> <s id="b-full"></s><small id="b-soon"></small></p><button type="button" class="btn dark" id="meals-next">Continue</button></div>
+        <div class="go basket" id="basket" hidden><p role="status"><strong id="b-total"></strong><small id="b-soon"></small></p><button type="button" class="btn dark" id="meals-next">Continue</button></div>
       </section>
       <section class="ask" data-step="temp" aria-labelledby="q-temp">
         <h2 id="q-temp" tabindex="-1">How should they arrive?</h2>
@@ -422,9 +410,9 @@ footer p a.i:first-of-type{margin-left:12px}
       <section class="ask" data-step="often" aria-labelledby="q-often">
         <h2 id="q-often" tabindex="-1">How often?</h2>
         <div class="opts">
-          <button type="button" class="opt" data-weeks="2"><span><b>Every 2 weeks</b><small>Subscribe and save 10%</small></span><strong></strong></button>
-          <button type="button" class="opt" data-weeks="4"><span><b>Every 4 weeks</b><small>Subscribe and save 10%</small></span><strong></strong></button>
-          <button type="button" class="opt" data-weeks="0"><span><b>Just once</b></span><strong></strong></button>
+          <button type="button" class="opt" data-weeks="2"><span><b>Every 2 weeks</b><small></small></span></button>
+          <button type="button" class="opt" data-weeks="4"><span><b>Every 4 weeks</b><small></small></span></button>
+          <button type="button" class="opt" data-weeks="0"><span><b>Just once</b></span></button>
         </div>
       </section>
       <section class="ask" data-step="review" aria-labelledby="q-review">
@@ -437,7 +425,7 @@ footer p a.i:first-of-type{margin-left:12px}
           <li id="s-often-row"><button type="button" data-go="often"><span>How often</span><b id="s-often"></b></button></li>
         </ul>
         <div class="go">
-          <div class="total"><p><b id="total-label">Total</b><small>Delivery included</small></p><p><s id="total-full"></s> <strong id="total"></strong></p></div>
+          <div class="total"><p><b id="total-label">Total</b><small>Delivery included</small></p><p><strong id="total"></strong></p></div>
           <p class="then" id="then" hidden></p>
           <a class="btn" id="buy">Checkout</a>
         </div>
@@ -463,8 +451,8 @@ footer p a.i:first-of-type{margin-left:12px}
   <h2 id="faq-h">Help</h2>
   <div>
     <details><summary>When will my order arrive?</summary><p>On the day you choose, anywhere in Milton Keynes. Up to 10 meals can come today if you order by 4pm, or up to 100 tomorrow. For warm meals, you pick the hour too.</p></details>
-    <details><summary>How much are they?</summary><p>£6.50 each for the first 6 in an order, £5 each for the next 6 and £3.75 each after that. Delivery is free.</p></details>
-    <details><summary>How does Subscribe &amp; save work?</summary><p>The same meals come every 2 or 4 weeks for 10% less, in orders of 6 to 48. You pay for each delivery before it arrives. Pause, cancel, or change your card or address in <a href="/manage">Manage subscription</a>.</p></details>
+    <details><summary>How much are they?</summary><p>£4 each, however many you order. Delivery is free.</p></details>
+    <details><summary>How do repeat orders work?</summary><p>The same meals come every 2 or 4 weeks, in orders of 6 to 48. You pay for each delivery before it arrives. Pause, cancel, or change your card or address in <a href="/manage">Manage subscription</a>.</p></details>
     <details><summary>How do I cook them?</summary><p>Microwave them straight from the fridge or freezer, stirring halfway, until they’re steaming hot all the way through. Times are on the label. Warm meals are ready to eat.</p></details>
     <details><summary>How long do they keep?</summary><p>Frozen meals keep in the freezer until the best-before date on the label. Chilled meals keep for a day in the fridge. Eat warm meals straight away.</p></details>
     <details><summary>What about allergens?</summary><p>They’re in bold in each dish’s <a href="#meals">ingredients</a>. We cook all six in one kitchen, so any meal may contain traces of celery, egg, milk, mustard, soya or wheat. They’re not suitable if you have coeliac disease. If you have a serious allergy, email <a href="mailto:hello@mkfood.co.uk">hello@mkfood.co.uk</a> before you order.</p></details>
@@ -478,7 +466,7 @@ footer p a.i:first-of-type{margin-left:12px}
   <p>© 2026 MK Food<a class="i" href="https://www.facebook.com/people/MK-Food/61581404455800/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3a5 5 0 0 0-5 5v3H6v4h3v8h4v-8h3l1-4h-4V9a1 1 0 0 1 1-1Z"/></svg></a><a class="i" href="https://www.instagram.com/mkfood___/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></p>
 </div></footer>
 
-<div class="bar" id="bar" inert><p><b><span id="bar-from">£4.87</span> a meal</b><span>Free delivery in Milton Keynes</span></p><a class="btn" id="bar-start" href="#order">Order now</a></div>
+<div class="bar" id="bar" inert><p><b><span id="bar-from">£4</span> a meal</b><span>Free delivery in Milton Keynes</span></p><a class="btn" id="bar-start" href="#order">Order now</a></div>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-h"><header><h2 id="sheet-h" tabindex="-1" autofocus>Ingredients</h2><button type="button" id="sheet-x" aria-label="Close"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button></header><div id="sheet-body"></div></dialog>
 
@@ -495,19 +483,13 @@ var REF=(/[?&]utm_source=([\w-]{1,40})/.exec(location.search)||[])[1]||'';
 // DRAFT is an order in progress, PAYING the one taken to the checkout, LAST the last one they paid for. All three stay on their device.
 var DRAFT='mkfood-draft',PAYING='mkfood-order',LAST='mkfood-last',opened=Date.now();
 
-// FIRST-ORDER OFFER. OFFER is the percentage off and CODE the promotion code in Stripe that takes it off: change both together.
-// It shows until an order has been paid for on this device. To end it, set OFFER to 0, and take the offer off the top of the page,
-// the prices in the page itself, the two descriptions in the head and the terms.
-var OFFER=25,CODE='WELCOME25',offer=OFFER;
-
-// PRICES, in pence with delivery included. In an order the first 6 meals are 650 each, the next 6 are 500 and any more are 375, so another
-// meal always costs less than the last and never makes the order cheaper. Orders that repeat are SAVE percent less.
-// Stripe charges these amounts too: a new price needs new checkouts there, and new numbers in the page, the help and the terms.
-var PRICE=[[0,650],[6,500],[12,375]],SAVE=10;
+// PRICE of every meal, in pence with delivery included. It's the same for one meal or a hundred, and for orders that repeat.
+// Stripe charges it too: a new price needs new checkouts there, and new numbers in the page, the head, the help, the terms and share.jpg.
+var EACH=400;
 // HOW MANY meals an order can have: up to TODAY for the same day, up to MOST from the next one. Orders from REPEAT[0] to REPEAT[1] can repeat.
 var TODAY=10,MOST=100,REPEAT=[6,48];
 // CHECKOUTS, one Payment Link for each number of meals. ONCE starts at 1 meal. EVERY 2 weeks and EVERY 4 weeks start at REPEAT[0].
-var ONCE='6oU14n8NG3vidrDgjp4800x fZufZh2pi1na0ERc394800z fZueVdaVO4zmevHc394800A 8x2fZh9RKd5SevHffl4800B 28E6oH8NG5Dq1IVffl4800C 6oU14n6Fygi4afr9V14803r aFabJ16Fyfe0gDP7MT4800y 8x2fZh0hagi473fgjp4800D 7sYeVde801nadrDd7d4800E 00w9ATbZS8PCevHebh4800F 5kQcN51le9TG9bngjp4800G 6oU00jbZS8PCfzLaZ54803s 00wdR94xq7Ly3R30kr4800H aFa8wP6Fy1na2MZ8QX4800I dRm5kDfc43vigDPebh4800J fZufZhe80c1O87jd7d4800K 14A3cv6Fy2re4V70kr4800L 7sY28r4xq9TG4V76IP4800M 28E8wP1le4zmafr1ov4800N 3cI5kDe80gi4afr4AH4800O 3cI6oHe806Hu73f7MT4800P dRm14naVOc1OgDPebh4800Q 14A28r1le1na9bn7MT4800R 8x2bJ15Bufe0afrgjp4800S cNi6oHfc4d5Safrd7d4800T 3cI4gz2pi6Hubjvd7d4800U 14A9ATbZS0j61IVffl4800V 6oUeVd6Fy1nacnzc394800W 7sYdR9bZSe9W0ERc394800X 3cIaEXfc44zm9bn4AH4800Y cNi00jgg8e9Wcnzc394800Z cNi00j2pi6Hu4V7aZ548010 7sY28rgg86Hu9bnffl48011 fZu14n1leaXKbjv9V148012 eVq9AT0ha1nadrDebh48013 aFa7sL9RK0j6evH8QX48014 4gMfZh0ha9TG0ERd7d48015 dRm8wPfc4gi45Zb9V148016 fZucN50ha3vi3R3aZ548017 fZu7sL9RK0j687jaZ548018 14A28r3tm3vi87j4AH48019 cNi28r9RK3vicnzaZ54801a bJefZh2pi6Hu4V77MT4801b 7sYbJ1d3W8PCevHebh4801c 14A6oH8NGc1O4V7d7d4801d 28E5kD3tmgi43R3gjp4801e 6oU7sL1led5S1IVebh4801f dRmaEX4xq3vi4V7d7d4801g 4gM4gz4xqfe02MZ5EL4801h dRmbJ13tm3vigDP0kr4801i cNi3cv6Fy0j64V70kr4801j bJe9AT0ha7LyfzLc394801k 14A4gz2pife0evH6IP4801l eVqfZhe803vi0ER8QX4801m 28EeVd2pid5SdrD2sz4801n 00w7sLaVO9TG5Zbgjp4801o fZubJ11lee9WevHd7d4801p 00w00j1le8PC0ER6IP4801q 7sYeVdgg89TGevHffl4801r 8x26oHbZSaXKgDP4AH4801s eVqeVdgg8c1OdrD8QX4801t dRm5kD7JC2re9bn4AH4801u 9B600j1lee9W0ER1ov4801v 00weVd4xq7Ly1IV5EL4801w fZucN5bZS1naevHebh4801x dRmaEX2pi3viafrebh4801y aFabJ11led5S3R37MT4801z 8x23cv4xq3vidrDgjp4801A 28EbJ15Bu0j6bjvc394801B 4gMcN55Buc1Oafrgjp4801C 00w8wP9RK9TG4V7d7d4801D aFaaEXe803vi87j3wD4801E 9B6aEX0hafe03R32sz4801F fZucN54xq1naevH8QX4801G 7sY9AT9RK1na1IV0kr4801H cNi5kDfc44zm5Zb5EL4801I 28EaEX7JCc1OdrD3wD4801J 8x2bJ10hac1O2MZaZ54801K aFa4gz8NG1na0ERffl4801L 7sY9AT6Fy3vifzL7MT4801M eVqbJ13tm2re1IV7MT4801N 4gM3cv2pi4zm9bn9V14801O 14AeVd3tm9TG73febh4801P aFa14nfc4gi4cnz8QX4801Q eVq3cv1le1na4V7d7d4801R 5kQ6oHe806Hu1IV5EL4801S dRmcN54xqd5S73f1ov4801T 28E14n2pi3vigDP6IP4801U 7sYcN55Bu8PC87jffl4801V 7sYaEX3tme9W73fgjp4801W fZucN5gg88PC73faZ54801X 8x200je801nadrD9V14801Y 7sY5kD5Bu8PC87jc394801Z 3cI8wPd3WaXK4V72sz48020 eVq9ATgg8aXKgDP8QX48021 5kQeVdd3W1na73fgjp48022 bJe5kD9RK8PCcnzc3948023 00w14ne80gi44V79V148024 bJeaEX8NGfe0bjv6IP48025 aFacN5d3W4zm9bn9V148026'.split(' '),EVERY={2:'9B64gz9RK6Hu3R3c394803t 5kQcN59RKe9Wbjv1ov48027 eVq00j9RK9TG9bn0kr48028 8x228r6Fye9WgDP2sz48029 00wdR9bZSc1OgDP3wD4802a 3cI6oH6Fy1nafzL9V14802b aFa4gz0ha2refzLgjp4803u 9B69ATaVO9TGbjv9V14802c 7sYaEX6Fy9TGgDP9V14802d 6oUaEX9RKd5SgDP0kr4802e 6oU8wP3tm9TG3R34AH4802f 14A6oHfc48PC0ER1ov4802g 28E00j8NGfe00ER8QX4802h 28EfZh1le2re87j3wD4802i eVqfZh1le5Dq87jaZ54802j aFa00je80c1OafraZ54802k 4gM3cv0ha6Hu2MZ7MT4802l eVq3cv3tm4zmfzL2sz4802m cNi4gzaVO8PC0ERffl4802n dRm9ATgg89TG3R3aZ54802o 14AbJ18NG6HucnzaZ54802p bJe6oH6Fyd5S2MZ3wD4802q bJe9AT4xq7LydrD1ov4802r 7sY3cve80e9WevH5EL4802s fZu8wPd3W9TGbjv2sz4802t eVq6oHd3WaXK73f5EL4802u dRm7sLd3W2re5Zbebh4802v 6oUcN59RK0j6fzLebh4802w 28E3cvd3Wd5SevH1ov4802x 9B6bJ18NGd5S5Zb5EL4802y aFaeVd8NG3vi73f8QX4802z fZu14naVO8PC0ER5EL4802A 28EaEX1le7Ly4V77MT4802B bJe00j8NG9TG87j3wD4802C fZu28re800j6fzL3wD4802D dRmcN58NG3vi4V71ov4802E 8x23cvbZS2recnzebh4802F eVqeVde808PC1IV3wD4802G fZu4gz9RK3vi0ER7MT4802H eVqaEX4xq7Ly9bnebh4802I aFa00jgg8aXKevH3wD4802J 4gMbJ11le5Dq73f3wD4802K 8x23cvfc41na87j5EL4802L'.split(' '),4:'eVqbJ14xqgi473fgjp4803v bJe6oH2piaXKevH5EL4802M 28E7sL1le9TGbjv9V14802N 5kQbJ10had5S73f4AH4802O 7sY4gze806Hu1IVffl4802P 8x23cv8NG1naevHaZ54802Q bJe7sLgg81nafzL8QX4803w 4gMdR90hac1Oafr2sz4802R 4gM4gz7JCd5SgDP6IP4802S 7sY8wP7JC7Ly2MZ5EL4802T dRm7sL6Fygi42MZ2sz4802U 00w14n2pi4zm3R32sz4802V cNi9ATgg8gi40ERffl4802W aFacN58NGd5S2MZebh4802X fZueVd4xqfe087jgjp4802Y cNi14ngg8d5S73f2sz4802Z 3cI8wPd3WaXK3R32sz48030 eVq4gz3tm8PCbjvffl48031 4gMcN56Fy5DqevH9V148032 5kQcN59RK1nagDP9V148033 00w6oH8NG7Lybjv2sz48034 8x2fZh9RKaXK87j8QX48035 6oU4gz9RK1na87j0kr48036 6oU4gzaVOd5S0ER3wD48037 eVq6oHgg86HudrD4AH48038 5kQbJ10hagi45Zb5EL48039 6oU6oH8NG5Dq73fffl4803a 3cIbJ1e80gi41IVgjp4803b 28EcN5d3W6Hu2MZ3wD4803c eVq7sL5Bu5Dq5ZbaZ54803d fZufZhd3W4zm0ERebh4803e 6oUdR96Fyd5SfzLd7d4803f aFa9ATaVO0j6drDaZ54803g cNifZhe80fe0bjvc394803h 28E6oH4xqfe0afrgjp4803i 5kQ7sL7JC6HuevH4AH4803j 5kQ14nbZSaXKcnzffl4803k 28EaEX7JC4zmgDP1ov4803l 6oU4gzgg8gi44V77MT4803m eVqaEXgg87Lybjv6IP4803n dRm28r7JC2re4V7ebh4803o 7sYaEX4xqc1OdrDgjp4803p cNi6oHaVOfe00ER2sz4803q'.split(' ')};
+var ONCE='cNi4gz7JC1na2MZebh4803x fZu14n4xqc1OdrDebh4803y cNi5kDfc4aXKdrDffl4803z 28E28rbZSfe04V72sz4803A cNi3cvd3W0j6drD0kr4803B 7sY00j7JCd5Scnz8QX4803C 28EeVd5Bu3vi0ER9V14803D 28E28r9RKd5SgDP9V14803E aFa8wPgg83vi0ER9V14803F 28EfZh9RK9TGbjv9V14803G 7sYfZh4xqc1Ocnz7MT4803H cNicN50ha5Dqcnz1ov4803I 4gM28r4xqaXKbjvebh4803J 4gMdR9e800j69bn9V14803K 5kQ4gzbZS2reevH9V14803L cNi00jfc41na5Zb0kr4803M dRmeVd4xqfe073f4AH4803N dRmfZh0ha5Dq0ERc394803O 9B600je80d5S87jd7d4803P 14A3cv9RK1nabjv7MT4803Q 14AeVd3tm3vi1IV4AH4803R 3cIeVd3tm6Huafrffl4803S 14A7sL9RKgi40ERffl4803T bJe00j9RK5DqgDP9V14803U fZucN5bZS8PC2MZffl4803V cNicN56Fyfe0gDPc394803W 3cI9ATgg83vibjv1ov4803X fZu9AT4xqfe04V70kr4803Y aFa8wPgg8c1O0ERc394803Z 14AfZh9RK4zm1IV2sz48040 cNiaEX9RK6HugDPc3948041 28EeVdbZSe9Wafrd7d48042 3cIcN57JC8PCdrDffl48043 cNi7sL7JC0j6gDP7MT48044 3cI14nfc40j6cnz8QX48045 fZucN52pi6Hu3R31ov48046 aFa6oH4xqfe02MZgjp48047 14A9AT4xq0j673f2sz48100 6oU3cv4xq6Hu1IV6IP48101 14A3cv5Bue9W0ER2sz48102 8x228rgg8c1O1IV5EL48103 eVqfZhbZS6Hu5Zb0kr48104 8x2dR90ha7Ly4V71ov48105 3cI8wPd3W2re3R3d7d48106 7sY3cv6FyaXK2MZd7d48107 aFaaEXgg8aXK1IVd7d48108 eVqeVd2pie9W5Zb0kr48109 aFaaEXe807Lycnzc394810a eVq00j4xq6HugDP6IP4810b 5kQeVd5Bu8PC1IV6IP4810c aFa6oH6Fye9Wcnz2sz4810d eVq6oHfc44zm0ER9V14810e 9B600j2pi1nafzL5EL4810f 3cIaEX8NG2redrDgjp4810g 8x27sLbZSc1O1IV3wD4810h fZu4gz5BuaXK5Zb8QX4810i 5kQ6oH8NG0j687j1ov4810j 9B6cN5gg82regDP2sz4810k 4gMbJ18NGe9W9bn0kr4810l 8x2fZh4xq5Dq73f1ov4810m bJefZh7JC7Ly5Zb0kr4810n eVq00jfc45Dq1IV4AH4810o 4gM5kDfc4fe0evH7MT4810p 9B6bJ1d3WaXKevH5EL4810q bJedR92pi4zmcnz5EL4810r dRmdR9fc45Dq3R3gjp4810s 3cI7sL8NG5DqgDPc394810t 14A28rfc43vi1IV7MT4810u bJeaEX7JCe9Wbjv3wD4810v 6oU8wPd3W8PCdrDgjp4810w dRm4gz4xq3vi1IV4AH4810x 8x2bJ1d3W1nagDP3wD4810y dRm8wPfc48PC5Zbd7d4810z 00w4gz7JCd5S0ER4AH4810A aFa14n3tm7Ly3R3c394810B dRm7sL6Fyfe0evHc394810C bJe5kD2pi9TG0ERd7d4810D 3cIeVd4xq9TGdrD4AH4810E 28E3cv5Bugi4cnz1ov4810F 5kQ28re804zm0ER2sz4810G 14A5kDgg88PCcnzc394810H aFa00j6Fyd5S5Zb4AH4810I eVq9AT0ha3vigDP3wD4810J 8x23cvd3Wfe0evH5EL4810K 4gMfZh5BuaXKgDP9V14810L dRmdR90hae9W5ZbaZ54810M cNi8wP1leaXK1IVaZ54810N 7sY9ATe805Dq3R37MT4810O 28E7sL4xqe9W0ER9V14810P cNi4gzgg8aXK73faZ54810Q 00wbJ1d3W2re5Zbd7d4810R 5kQ00j8NGaXK3R38QX4810S 9B66oH5Bu7LyfzLc394810T eVq8wP4xqaXK3R32sz4810U cNi9AT1le9TG2MZd7d4810V aFa6oH1le5DqbjvaZ54810W dRm00j2pigi4fzL2sz4810X 7sY28raVO3vibjvd7d4810Y bJe6oHe804zm1IV1ov4810Z fZu4gze80fe0drD7MT48110'.split(' '),EVERY={2:'8x27sL0ha4zmafraZ548111 5kQ00j3tmgi44V71ov48112 3cIeVdfc4aXK1IV3wD48113 fZu4gz6Fyd5S2MZc3948114 fZu14n3tm5DqfzL3wD48115 aFabJ1d3W0j61IVffl48116 dRm28rbZS9TG5Zbebh48117 aFa7sL5Bu8PC73fd7d48118 dRmeVd6Fy7Ly4V7gjp48119 eVqfZh5Bugi4bjv2sz4811a eVqaEX2pic1Oafr1ov4811b fZuaEX1lefe0gDP4AH4811c aFa7sLaVOfe087j9V14811d 6oU9AT3tmgi44V72sz4811e fZu00j1lefe0evH7MT4811f 8x228r6Fye9W5Zbebh4811g 6oUeVd0ha7LygDP2sz4811h eVq14naVOc1O4V7aZ54811i 7sY5kD0hagi42MZc394811j 5kQeVd1le4zm9bnaZ54811k aFa14n2pigi41IV9V14811l 8x27sL0ha6HudrDebh4811m dRm7sLe80gi40ERgjp4811n cNi5kDd3Wc1O3R3gjp4811o 7sY14nd3We9WevH7MT4811p 6oU5kD7JCd5S87j0kr4811q 5kQ7sL5Bu3vi3R3aZ54811r cNi14n0ha2re1IV7MT4811s 8x26oH4xq4zmfzL4AH4811t 5kQaEX2pi1nagDP0kr4811u fZu4gz7JC5DqfzL1ov4811v 5kQeVd6Fyd5S2MZebh4811w fZu3cv8NGe9W87j7MT4811x 28E14n2pid5Scnzebh4811y 28E4gz5Bud5S9bn2sz4811z 14A00je803vievHffl4811A 5kQ00j6Fy4zm87jc394811B cNieVdfc45DqevHd7d4811C 6oUcN5aVO8PC73f0kr4811D 00w4gz1le0j6drDaZ54811E bJe9ATd3W1nadrD2sz4811F 8x26oHaVO3vi5Zb3wD4811G 00w3cv5Bugi4gDP6IP4811H'.split(' '),4:'3cI6oH1le2re0ER5EL4811I dRm4gz7JCaXK5Zbc394811J aFa9AT4xq9TG5Zbd7d4811K bJedR96Fy4zm0ERc394811L cNi14n4xq7LyfzL0kr4811M 14A8wP0ha3vi5Zb2sz4811N 5kQfZh2pi5Dq87j0kr4811O 8x2eVd7JCgi4gDPaZ54811P 8x200j3tm7Ly0ER4AH4811Q dRm4gz1le6Hu1IV7MT4811R 8x26oHaVO2recnz7MT4811S 5kQ3cv6FyaXK9bngjp4811T 14AeVd5Bu1na2MZ7MT4811U 4gM4gzaVO3vifzL9V14811V fZu5kD9RKe9W2MZ3wD4811W eVqcN5e805Dq9bnaZ54811X bJebJ1gg8c1O9bnc394811Y 5kQ14n9RK7Ly9bn2sz4811Z 8x28wP8NG4zm1IV5EL48120 fZuaEXe80gi49bnd7d48121 9B69AT6Fye9WgDP3wD48122 8x29AT4xqfe087jc3948123 aFa4gz7JC7Ly1IVebh48124 5kQcN57JC1na9bnebh48125 8x28wPd3Wd5S9bnffl48126 5kQaEX1le3vi5Zb5EL48127 aFa6oH7JC4zm73f0kr48128 3cI6oH6Fy2re5Zb4AH48129 7sY00jd3W9TGgDP5EL4812a dRm3cv9RK8PCafr5EL4812b 14A00je806Hu0ER2sz4812c 6oU9AT4xq1na1IV9V14812d 00weVdd3We9WfzL9V14812e bJe14ngg84zmfzLffl4812f 3cIfZhfc42re0ER6IP4812g dRm6oHgg80j60ERd7d4812h dRmfZh3tm7Ly3R34AH4812i 3cI7sL1lec1OfzLffl4812j dRmbJ12pi9TGdrD0kr4812k 6oUbJ12pi9TG1IVebh4812l fZu6oHd3WaXKevH8QX4812m 4gMfZh3tm3vi4V79V14812n 28EbJ1e80d5S87jffl4812o'.split(' ')};
 
 // DELIVERY DAYS. An order can come the same day until NOTICE hours before the last hour under "What time?", which is 4pm. Customers can
 // pick from the next DAYS delivery days. CLOSED = dates with no deliveries, as month-day. NODAY = weekdays with none, where 0 is Sunday:
@@ -550,10 +532,7 @@ function blank(){return {n:0,count:{},meals:false,temp:'',day:'',time:'',only:fa
 var S=blank();
 function plural(n,word,s){return n+' '+word+(n===1?'':s||'s')}
 function money(p){return '£'+(p%100?(p/100).toFixed(2):p/100)}
-// What a customer pays today for a price. Stripe rounds the discount to the nearest penny, so this does the same.
-function now(p){return p-Math.round(p*offer/100)}
-function cost(n){return PRICE.reduce(function(sum,step,i){var end=PRICE[i+1]?PRICE[i+1][0]:MOST;return sum+Math.max(0,Math.min(n,end)-step[0])*step[1]},0)}
-function price(weeks){var p=cost(S.n);return weeks?Math.floor(p*(100-SAVE)/100):p}
+function cost(n){return n*EACH}
 function repeats(){return S.n>=REPEAT[0]&&S.n<=REPEAT[1]}
 function weeks(){return repeats()&&S.every||0}
 function total(){return dishes.reduce(function(a,d){return a+(S.count[d.id]||0)},0)}
@@ -674,17 +653,10 @@ function calendar(){
   var by=Math.max.apply(null,times.map(from))-NOTICE;
   $('day-note').hidden=list[0]===t||!works(t)||by<1;$('day-note').textContent='For the same day, order by '+(by%12||12)+(by<12?'am':'pm')+'.';
 }
-// What another meal costs. It falls twice, so people who want more can see it coming.
-function rate(){
-  var i=0;while(PRICE[i+1]&&S.n>=PRICE[i+1][0])i++;
-  var then=PRICE[i+1];
-  if(S.n>=MOST)return MOST+' is the most in one order.';
-  return (i?'Extra meals ':'')+money(now(PRICE[i][1]))+(i&&then?'':' each')+(then?', '+money(now(then[1]))+' after '+(i?'':'the first ')+then[0]:'')+'.';
-}
 function draw(){
   var list=days(),t=clock().day,n=S.n;
   // The product page: the price, how soon it can come, and a button that knows if they've been here before.
-  $('from').textContent=$('bar-from').textContent=money(now(PRICE[0][1]));$('from-full').textContent=money(PRICE[0][1]);
+  $('from').textContent=$('bar-from').textContent=money(EACH);
   $('soon').textContent=list[0]===t?'Up to '+TODAY+' today, or '+MOST+' '+(near(list[1])||'on '+WEEKDAY[date(list[1]).getUTCDay()]):'Up to '+MOST+' '+(near(list[0])||'on '+WEEKDAY[date(list[0]).getUTCDay()]);
   var again=!n&&last,was=n?S:again;
   $('start').textContent=n?'Continue your order':again?'Order again':'Order now';
@@ -694,16 +666,16 @@ function draw(){
   $('progress').setAttribute('aria-valuenow',step==='review'?100:Math.round((ASK.indexOf(step)+1)/(ASK.length+1)*100));
   $('progress').firstChild.style.width=$('progress').getAttribute('aria-valuenow')+'%';
   // Which meals?
-  var typing=document.activeElement,full=cost(n),pay=now(full);
+  var typing=document.activeElement;
   dishes.forEach(function(d){
     var c=S.count[d.id]||0,typed=d.field===typing;
     if(!typed||d.field.value&&+d.field.value!==c)d.field.value=c;
     d.row.classList.toggle('on',c>0||typed);d.more.setAttribute('aria-disabled',String(n>=MOST));
   });
-  $('rate').textContent=rate();$('each').setAttribute('aria-disabled',String(n+dishes.length>MOST));
+  $('rate').textContent=n<MOST?money(EACH)+' each':MOST+' is the most in one order.';$('each').setAttribute('aria-disabled',String(n+dishes.length>MOST));
   $('basket').hidden=!n;
   if(n){
-    $('b-total').textContent=money(pay);$('b-full').textContent=money(full);$('b-full').hidden=pay===full;
+    $('b-total').textContent=money(cost(n));
     $('b-soon').textContent=plural(n,'meal')+', from '+soonest(n);
   }
   // How should they arrive, which day, what time?
@@ -712,35 +684,30 @@ function draw(){
   times.forEach(function(b){b.hidden=open.length>0&&open.indexOf(b.getAttribute('data-time'))<0});press(times,'data-time',S.time);
   // How often?
   plans.forEach(function(b){
-    var w=+b.getAttribute('data-weeks'),out=b.querySelector('strong'),no=w>0&&!repeats();
+    var w=+b.getAttribute('data-weeks'),no=w>0&&!repeats();
     b.setAttribute('aria-disabled',String(no));
-    if(w)b.querySelector('small').textContent=no?'For '+REPEAT[0]+' to '+REPEAT[1]+' meals':'Subscribe and save '+SAVE+'%';
-    out.textContent=no?'':money(now(price(w)));
-    if(w&&offer&&!no)out.appendChild(document.createElement('small')).textContent='then '+money(price(w));
+    if(w)b.querySelector('small').textContent=no?'For '+REPEAT[0]+' to '+REPEAT[1]+' meals':'Pause or cancel any time';
   });
   press(plans,'data-weeks',repeats()?S.every:0);
   if(!n||next()!=='review')return;
   // Your order.
-  var w=weeks(),usual=cost(n),link=(w?EVERY[w][n-REPEAT[0]]:ONCE[n-1])||'',buy=$('buy');
-  full=price(w);pay=now(full);
+  var w=weeks(),link=(w?EVERY[w][n-REPEAT[0]]:ONCE[n-1])||'',buy=$('buy');
   $('s-n').textContent=plural(n,'meal');$('s-meals').textContent=chosen().map(function(d){return (S.count[d.id]+' '+d.short).replace(/ /g,'\u00a0')}).join(', ');
   $('s-temp').textContent=S.temp;
   $('s-day').textContent=near(S.day)?cap(near(S.day))+', '+plain(S.day):say(S.day,1);$('s-day-label').textContent=w?'First day':'Day';
   $('s-time').textContent=S.time;$('s-time-row').hidden=S.temp!=='Warm';
   $('s-often').textContent=w?'Every '+w+' weeks':'Just once';$('s-often-row').hidden=!repeats()&&!S.every;
-  $('total-label').textContent=w?'Total today':'Total';$('total').textContent=money(pay);
-  $('total-full').textContent=money(usual);$('total-full').hidden=pay>=usual;
-  $('then').textContent=w?'Then '+money(full)+' every '+w+' weeks. Pause or cancel any time.':'';$('then').hidden=!w;
+  $('total-label').textContent=w?'Total today':'Total';$('total').textContent=money(cost(n));
+  $('then').textContent=w?'Then '+money(cost(n))+' every '+w+' weeks. Pause or cancel any time.':'';$('then').hidden=!w;
   if(/^\w+$/.test(link)){
-    buy.href='https://buy.stripe.com/'+link+'?client_reference_id='+reference()+(offer?'&prefilled_promo_code='+CODE:'');buy.textContent='Checkout';
+    buy.href='https://buy.stripe.com/'+link+'?client_reference_id='+reference();buy.textContent='Checkout';
   }else{buy.removeAttribute('href');buy.textContent='Not available right now'}
 }
 
 // On the way to Stripe the order is kept, for the page they see after paying. A day or hour that has passed since is asked again.
 $('buy').addEventListener('click',function(e){
   if(next()!=='review'){e.preventDefault();return show(next())}
-  var w=weeks(),full=price(w);
-  save(PAYING,{n:S.n,total:now(full)/100,full:full/100,every:w,day:S.day,temp:S.temp,time:S.temp==='Warm'?S.time:'',count:S.count,at:Date.now()});
+  save(PAYING,{n:S.n,total:cost(S.n)/100,every:weeks(),day:S.day,temp:S.temp,time:S.temp==='Warm'?S.time:'',count:S.count,at:Date.now()});
 });
 // The button on the product page starts an order, or picks up the one they left. After a paid order it offers the same again:
 // that asks for the day and, unless they already subscribe, how often.
@@ -784,6 +751,7 @@ if(paid){
       $('done-when').textContent=(kept.every?'Your first delivery arrives ':'Arrives ')+(kept.temp?kept.temp.toLowerCase()+' ':'')+(near(kept.day)||'on '+say(kept.day))+(kept.time?', '+kept.time:'')+'.';
       $('done-when').hidden=false;
       if(kept.every){
+        // Orders taken to the checkout before 29 December 2026 have full: their price after a first-order offer.
         $('done-then').textContent='Your next delivery arrives '+say(plus(kept.day,kept.every*7))+'. We’ll take '+pounds(kept.full||kept.total)+' for it on '+say(plus(clock().day,kept.every*7))+'.';
         $('done-next').hidden=false;
       }
@@ -802,10 +770,7 @@ if(paid){
   document.title='Order placed | MK Food';
   try{history.replaceState(null,'',location.pathname)}catch(x){}
 }
-// Anyone who has paid for an order on this device has had their first-order offer.
-last=read(LAST);if(last)offer=0;
-if(!fits(last,365))last=null;
-root.classList.toggle('full',!offer);
+last=read(LAST);if(!fits(last,365))last=null;
 // An order left part-way waits 14 days. A reload, or coming back from Stripe without paying, lands on the same question.
 var draft=read(DRAFT);
 if(!paid){
